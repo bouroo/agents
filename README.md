@@ -9,6 +9,56 @@ A lean shared setup for autonomous coding agents — agnostic of programming lan
 - **Skills load on demand.** Names and triggers live in the entry point; bodies load only when the trigger holds, so procedures stay out of the always-loaded context.
 - **Scope precedence.** Organization → project → personal: the closest instruction file wins on conflict.
 
+## Methodology
+
+Every request runs the same loop, with the four gates forced at their decision points:
+
+```mermaid
+flowchart TD
+    REQ["Request"] --> ASK["ASK: pin goal / context / constraints / done-when"]
+    ASK --> CLS{"§1 Intake — classify"}
+    CLS -->|question| ANS["Diagnose & answer; change nothing"]
+    CLS -->|trivial| TRV["Do it + one obvious check"]
+    CLS -->|"ambiguous / irreversible / plan asked"| PLN["plan: interview → plan artifact → stop for approval"]
+    CLS -->|task| DEF["Define done as a named check"]
+    PLN -->|approved| DEF
+    DEF --> EVD["Gather evidence from primary sources"]
+    EVD --> REC["Commit to one recommendation"]
+    REC --> INT["INTENT: code does X / check expects Y / spec says Z"]
+    INT --> EDT["Smallest correct change (swe craft applies)"]
+    EDT --> AUT{"Outward / irreversible effect?"}
+    AUT -->|yes| ATH["AUTH: quote the user's authorization — else stop and ask"]
+    AUT -->|no| VER["verify: run checks, read outputs (§3)"]
+    ATH --> VER
+    VER -->|"fail — bounded, ≤ 3 cycles"| EDT
+    VER -->|pass| REV["review: diff vs spec, one verdict"]
+    REV --> OWD["OWED: outcome first, caveats, every skipped step named"]
+    ANS --> OWD
+    TRV --> OWD
+```
+
+`refactor` and `skill-creation` load on their own triggers: behavior-frozen restructuring, and capturing a repeated workflow as a skill.
+
+## Architecture
+
+One repo is the source of truth; the installer symlinks it into each host, and skill bodies load only when a trigger holds:
+
+```mermaid
+flowchart LR
+    subgraph repo["this repo — one source of truth"]
+        AG["AGENTS.md<br/>doctrine + four gates"]
+        SK["skills/<br/>six on-demand skills"]
+    end
+    INST["scripts/install.sh<br/>HOSTS table"]
+    AG -->|"symlink, renamed per host"| INST
+    SK -->|whole-dir symlink| INST
+    INST --> H1["claude · ~/.claude"]
+    INST --> H2["gemini · ~/.gemini"]
+    INST --> H3["kilo · ~/.config/kilo"]
+    INST --> H4["codex · qwen · opencode · …"]
+    H1 & H2 & H3 & H4 -->|trigger holds| LOAD["skill body loads on demand"]
+```
+
 ## Repository layout
 
 ```
@@ -28,9 +78,9 @@ gemini-extension.json      # Gemini CLI extension manifest
 | Skill | Trigger |
 | --- | --- |
 | `plan` | Scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. Interviews the user, writes the plan artifact, stops for approval. |
-| `verify` | Before claiming work done, or judging any completion claim. Runs checks and reads outputs; never trusts a report alone. |
-| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict. |
-| `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code. Not for new features. |
+| `verify` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. |
+| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; trusts the author's evidence (re-running claims is `verify`). |
+| `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. |
 
@@ -45,7 +95,7 @@ cd agents
 ./scripts/install.sh install    # install into every detected tool
 ```
 
-The installer symlinks `AGENTS.md` (renamed per host) and each skill directory into the host's config dir, so updates in this repo propagate to every tool. Real files are never clobbered.
+The installer symlinks `AGENTS.md` (renamed per host) and the whole `skills/` directory into the host's config dir, so `git pull` in this repo updates every tool — new skills included. If a host's `skills/` holds foreign entries, per-skill links are used instead so nothing is shadowed (new skills then need an install re-run). Real files are never clobbered.
 
 | Command | Effect |
 | --- | --- |
@@ -57,7 +107,7 @@ The installer symlinks `AGENTS.md` (renamed per host) and each skill directory i
 
 Options: `--all` (include undetected tools), `--copy` (copy instead of symlink), `--force` (replace foreign links / refresh copies), `--dry-run`.
 
-Supported hosts: `gemini`, `codex`, `claude`, `qwen`, `opencode`, `kilo`, `openclaw`, `hermes`, `pi`, `omp`, `minimax`. Adding a harness is one line in the script's `HOSTS` table.
+Supported hosts: `gemini`, `codex`, `claude`, `qwen`, `opencode`, `kilo`, `openclaw`, `hermes`, `pi`, `omp`, `minimax` (Antigravity shares the Gemini config dir). Adding a harness is one line in the script's `HOSTS` table.
 
 ### Plugin / extension
 
