@@ -35,6 +35,7 @@ If the host harness reads a different instruction filename, this file stays auth
 - Commit to one recommendation, not a menu.
 - Act on the smallest correct change, one bounded change at a time.
 - A defect fix searches the project for the same wrong construct, then fixes the siblings or lists them.
+- When a spec or plan governs the work, a behavior correction updates the spec first and the code second; a behavior-preserving change updates the code first and syncs the spec after — so intent and implementation never drift apart.
 - Never invent a signature, path, or behavior from recall: open the source, or label the claim as unverified memory.
 - Verify by observation — run the check and read the output — never by re-reading your own reasoning.
 - Report outcome first, with honest caveats and every skipped step named.
