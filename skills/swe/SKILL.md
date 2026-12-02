@@ -1,6 +1,6 @@
 ---
 name: swe
-description: Use when writing, implementing, reviewing, or refactoring code in any language — craft best practices for clarity, naming, errors, trust boundaries, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code, text, and UI. Auto-applies to related engineering work; the project's own conventions and linters win on conflict. Craft knowledge, not a workflow stage (plan/verify/review/refactor own those).
+description: Use when writing, implementing, reviewing, or refactoring code in any language — craft best practices for clarity, naming, errors, trust boundaries, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors, accessibility, ui-sdk). Auto-applies to related engineering work; the project's own conventions and linters win on conflict. Craft knowledge, not a workflow stage (plan/verify/review/refactor own those).
 ---
 
 # Software Engineering Craft
@@ -30,6 +30,9 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 - Words: cut AI vocabulary (additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant) and abstract metaphor nouns (substrate, nexus, scaffolding, paradigm, flywheel); say "use", not "utilize"/"leverage"; name the mechanism or the number, not how it feels.
 - Text: no trailing "-ing" filler ("ensuring…"), vague attribution, "not just X but Y", forced triples, generic conclusions, praise/chatbot openers, or decorative emojis; at most one hedge, active voice, one idea per sentence, plain words.
 - UI: AI-looking screens (purple gradients, glows, emoji labels, shouty copy, uneven spacing) get a direction drawn from the product, then fixed pass by pass — spacing, color, icons, copy, type, layout.
+- UI behavior: a `div` with `role="listbox"` and no keyboard handling is slop even when it looks right. Compose the project's installed component/behavior library instead of hand-rolling ARIA; with none installed and real interaction to build, [ui-sdk](https://ui-sdk.dev) supplies unstyled behaviors — focus, roving keys, popups, selection, drag — and the ARIA they need, for React, Vue, Svelte, Solid, Angular and web components. It is pre-1.0 and needs a current framework (React 19+, Vue 3.5+, Svelte 5.33+): check the ceiling first, and never add it beside a component library the project already uses.
+- With ui-sdk installed: read `node_modules/@ui-sdk/<framework>/docs/llms.txt` — it matches the installed version — then only the pages the task needs, never `dist/*.js` or the whole docs folder; `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` carries its build workflow. Style through `data-slot` and state attributes (`data-open`, `data-checked`) and the `--ui-*` tokens of `@ui-sdk/core/web.css`, never inline styles for state.
+- UI proof: name every control; text contrast 4.5:1, control edges/focus rings/state fills 3:1, measured in a real browser — jsdom cannot see color. Exercise the keyboard path (Tab in, arrows, Enter, Escape, focus restored on close) with the framework's testing library, plus `checkPattern` from `@ui-sdk/core/testing` for a primitive you built.
 - A sentence that could appear unchanged in another project's docs is slop; cut it.
 
 ## 4. Errors
