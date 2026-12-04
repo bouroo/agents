@@ -4,12 +4,12 @@
     "name": "bouroo",
     "url": "https://github.com/bouroo"
   },
-  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, golang-modernize).",
+  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, code-modernize).",
   "plugins": [
     {
       "name": "coder-agents",
       "source": "./",
-      "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, golang-modernize).",
+      "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, code-modernize).",
       "version": "9.3.0",
       "skills": [
         "./skills/plan",
@@ -18,7 +18,7 @@
         "./skills/refactor",
         "./skills/skill-creation",
         "./skills/swe",
-        "./skills/golang-modernize"
+        "./skills/code-modernize"
       ],
       "homepage": "https://github.com/bouroo/agents"
     }

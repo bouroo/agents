@@ -37,7 +37,7 @@ flowchart TD
     TRV --> OWD
 ```
 
-`refactor`, `skill-creation`, and `golang-modernize` load on their own triggers: behavior-frozen restructuring, capturing a repeated workflow as a skill, and modernizing Go code through the toolchain's own fixers.
+`refactor`, `skill-creation`, and `code-modernize` load on their own triggers: behavior-frozen restructuring, capturing a repeated workflow as a skill, and modernizing code in any popular language through the ecosystem's own fixers.
 
 ## Architecture
 
@@ -65,7 +65,7 @@ flowchart LR
 AGENTS.md                  # the entry point (doctrine)
 CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
-  plan/  verify/  review/  refactor/  skill-creation/  swe/  golang-modernize/
+  plan/  verify/  review/  refactor/  skill-creation/  swe/  code-modernize/
 scripts/install.sh         # host-aware installer (the only host-specific code)
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .cursor-plugin/            # Cursor plugin + marketplace manifests
@@ -83,7 +83,7 @@ gemini-extension.json      # Gemini CLI extension manifest
 | `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. |
-| `golang-modernize` | Modernizing Go code to current idioms — "run go fix", a Go version upgrade, old-style patterns, deprecation warnings. Toolchain-driven (`go fix` / modernize), so it stays fresh across releases. Not for structural refactors. |
+| `code-modernize` | Modernizing code to current idioms in any popular language — "run go fix / ruff / clippy / clang-tidy / rubocop / rector / OpenRewrite", a language-version upgrade, old-style patterns, deprecation warnings. Toolchain-driven, so it stays fresh across releases. Not for structural refactors. |
 
 ## Install
 
