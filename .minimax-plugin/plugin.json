@@ -3,7 +3,7 @@
   "name": "coder-agents",
   "displayName": "Coder Agents",
   "version": "9.2.5",
-  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and six on-demand skills (plan, verify, review, refactor, skill-creation, swe).",
+  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, golang-modernize).",
   "author": "bouroo",
   "exampleQueries": [
     "Interview me until you can write the spec, then write the plan and stop for approval",
@@ -18,6 +18,7 @@
     "skills/review/SKILL.md",
     "skills/refactor/SKILL.md",
     "skills/skill-creation/SKILL.md",
-    "skills/swe/SKILL.md"
+    "skills/swe/SKILL.md",
+    "skills/golang-modernize/SKILL.md"
   ]
 }

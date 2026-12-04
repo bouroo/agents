@@ -1,6 +1,6 @@
 # coder-agents
 
-A lean shared setup for autonomous coding agents — agnostic of programming languages, agent frameworks, and host tools. One entry point ([`AGENTS.md`](AGENTS.md)) carries the working loop and four decision-point gates; six skills load on demand.
+A lean shared setup for autonomous coding agents — agnostic of programming languages, agent frameworks, and host tools. One entry point ([`AGENTS.md`](AGENTS.md)) carries the working loop and four decision-point gates; seven skills load on demand.
 
 ## How it works
 
@@ -37,7 +37,7 @@ flowchart TD
     TRV --> OWD
 ```
 
-`refactor` and `skill-creation` load on their own triggers: behavior-frozen restructuring, and capturing a repeated workflow as a skill.
+`refactor`, `skill-creation`, and `golang-modernize` load on their own triggers: behavior-frozen restructuring, capturing a repeated workflow as a skill, and modernizing Go code through the toolchain's own fixers.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ One repo is the source of truth; the installer symlinks it into each host, and s
 flowchart LR
     subgraph repo["this repo — one source of truth"]
         AG["AGENTS.md<br/>doctrine + four gates"]
-        SK["skills/<br/>six on-demand skills"]
+        SK["skills/<br/>seven on-demand skills"]
     end
     INST["scripts/install.sh<br/>HOSTS table"]
     AG -->|"symlink, renamed per host"| INST
@@ -65,7 +65,7 @@ flowchart LR
 AGENTS.md                  # the entry point (doctrine)
 CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
-  plan/  verify/  review/  refactor/  skill-creation/  swe/
+  plan/  verify/  review/  refactor/  skill-creation/  swe/  golang-modernize/
 scripts/install.sh         # host-aware installer (the only host-specific code)
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .cursor-plugin/            # Cursor plugin + marketplace manifests
@@ -83,6 +83,7 @@ gemini-extension.json      # Gemini CLI extension manifest
 | `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. |
+| `golang-modernize` | Modernizing Go code to current idioms — "run go fix", a Go version upgrade, old-style patterns, deprecation warnings. Toolchain-driven (`go fix` / modernize), so it stays fresh across releases. Not for structural refactors. |
 
 ## Install
 

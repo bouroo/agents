@@ -1,7 +1,7 @@
 {
   "name": "coder-agents",
   "version": "9.2.5",
-  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and six on-demand skills (plan, verify, review, refactor, skill-creation, swe).",
+  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, golang-modernize).",
   "author": {
     "name": "bouroo",
     "url": "https://github.com/bouroo"
@@ -22,6 +22,7 @@
     "./skills/review",
     "./skills/refactor",
     "./skills/skill-creation",
-    "./skills/swe"
+    "./skills/swe",
+    "./skills/golang-modernize"
   ]
 }
