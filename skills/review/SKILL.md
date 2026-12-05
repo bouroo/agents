@@ -14,7 +14,7 @@ Review the current changes by severity and end at one verdict. This pass is read
 
 ## 2. Rubric — one read pass over the diff plus touched neighbors
 
-- Correctness and spec parity: off-by-one, null and edge handling, races, leaks.
+- Correctness and spec parity: off-by-one, null and edge handling, races, leaks — and behavior matching the request, not merely passing checks.
 - Safety and error handling: none swallowed, no branching on error strings.
 - Tests: happy, error, and boundary paths, asserting behavior rather than implementation details.
 - Security: input validation, authorization, and no logged or committed secrets.
@@ -27,6 +27,8 @@ Review the current changes by severity and end at one verdict. This pass is read
 
 - Placeholder bodies, stubs, and swallowed errors.
 - Comments that restate the code, and prose that says nothing about this project.
+- A workaround with a justifying comment — a timer hack or "temporary" fix the next agent will copy as the pattern.
+- Unrequested markdown inventing a rationale or promoting a one-off correction to a permanent rule.
 
 ## 4. Severity
 
@@ -39,6 +41,7 @@ Review the current changes by severity and end at one verdict. This pass is read
 
 - A reviewer asked to find problems always finds something, so report the full list and block only on MUST FIX.
 - Pursuing every NIT manufactures over-engineering, so treat NIT and SUGGESTION as optional by definition.
+- A finding that recurs across reviews wants a lint rule or API change, not another comment; the check outlives the reviewer's attention.
 
 ## 6. Verdict
 

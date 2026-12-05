@@ -31,12 +31,15 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 
 - Static checks on every source change, runtime tests when the change runs, and one end-to-end path when it crosses a real boundary.
 - For high-stakes changes, prove the check can fail with a mutation probe before trusting it.
+- For user-facing changes, drive the real app through the project's existing driver (CLI, e2e harness) and capture artifact evidence — screenshot, recording, command output — for the feature the user named; green unit tests do not prove the requested behavior.
+- Spend the majority of the token budget on verification, not creation (~70% in mature agent workflows); a thin verification pass is where subtle bugs ship.
 
 ## 6. Hunt the known frauds
 
 - A check weakened or deleted to make the suite green.
 - A step skipped but reported done.
 - "All tests pass" with no command or output shown.
+- Checks green on the wrong feature — the suite passes but the change does not do what the user asked.
 
 ## 7. Batch or destructive operations
 

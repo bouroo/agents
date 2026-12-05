@@ -29,6 +29,7 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 - Every done-when item names a check that can come back pass or fail; an item no check can confirm goes back to the user as a question.
 - Every irreversible or outward step is marked for explicit authorization before it runs.
 - A step whose source cannot be located is either researched or asked about, never inferred.
+- Parallel or automated work needs a proven inner loop first: one edit-and-check cycle green on a representative change, because scaling a faulty loop multiplies repair cost.
 
 ## 4. Stop for approval
 

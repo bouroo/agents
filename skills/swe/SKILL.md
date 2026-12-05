@@ -20,13 +20,16 @@ Cross-language principles for code an agent would otherwise get wrong. Formattin
 - Functions short and focused, one job, ≤4 parameters — beyond that group inputs into an options struct rather than wrapping lines.
 - Name length matches scope; no stutter (the package/type context is already present at the call site); one consistent name per concept; booleans read as questions (`is`/`has`/`can`). No `util`/`helper` grab-bags.
 - Types are always valid: a useful zero value, or a validating constructor when none exists; an enum's zero means invalid/unset with an explicit sentinel. Named constants, never magic literals.
-- Follow the language's casing and visibility convention; comments explain why, not what; delete stale comments rather than port them.
+- Follow the language's casing and visibility convention; comments explain why, not what; delete stale comments rather than port them — a comment enforces nothing, so guidance a check can carry belongs in a lint diagnostic that names the problem.
+- Prefer APIs that make misuse unexpressible: a construct that takes nuance to use well gets a narrow wrapper or a lint ban in product code, not prose explaining the nuance.
 
 ## 3. Unslop AI-generated output
 
 Strip the tells of machine-generated code and text; preserve meaning and match the project's voice.
 
 - Code: delete comments that restate the code, boilerplate "for later", wrappers/factories/config with a single caller, and generic names — prefer deletion over addition.
+- Workarounds: a quick fix with a justifying comment reads as the established pattern, and each copy makes the next copy more likely — fix the cause and delete the siblings rather than leave an annotated hack.
+- Unrequested markdown: a doc invented to justify a decision, or a one-off correction written down as a permanent rule, is slop; delete it or turn it into a check.
 - Words: cut AI vocabulary (additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant) and abstract metaphor nouns (substrate, nexus, scaffolding, paradigm, flywheel); say "use", not "utilize"/"leverage"; name the mechanism or the number, not how it feels.
 - Text: no trailing "-ing" filler ("ensuring…"), vague attribution, "not just X but Y", forced triples, generic conclusions, praise/chatbot openers, or decorative emojis; at most one hedge, active voice, one idea per sentence, plain words.
 - UI: AI-looking screens (purple gradients, glows, emoji labels, shouty copy, uneven spacing) get a direction drawn from the product, then fixed pass by pass — spacing, color, icons, copy, type, layout.
@@ -89,4 +92,5 @@ Apply these only after a profile or benchmark names the hot path; on unpredictab
 ## 10. Leave it green
 
 - Run the project's gates after each change — formatter, linter, type-check, build, tests; a clean diff that fails the build is not done. Performance work only on a measured hot path, after correctness is proven.
+- A recurring correction becomes a deterministic check — API redesign, lint rule, type, or test — before it becomes a prose rule; prose is the weakest enforcement layer.
 - Report pattern → change with the command and output that prove it, and `OWED:` noted-but-unapplied opportunities. Record explicitly declined suggestions so they are not re-raised.

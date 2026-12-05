@@ -11,6 +11,7 @@ A skill captures a repeated workflow so its procedure loads only when the trigge
 
 - Extract from a hands-on task: the steps that worked, the corrections made, the input and output formats, and the context provided.
 - Or synthesize from project artifacts: runbooks, review comments, and version history.
+- Route a correction before capturing it: an API change that makes the mistake unexpressible, then a lint/type/test check, then a skill line — prose is the smallest, least reproducible layer, for judgment only.
 
 ## 2. Frontmatter contract
 

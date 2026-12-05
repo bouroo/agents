@@ -11,6 +11,7 @@ Restructure code while observable behavior stays frozen. Measure before and afte
 
 - Map the target, its dependencies, and its call sites in one read pass.
 - Name the smell, not the symptom: duplication consolidates to one owner, mixed responsibilities split along reasons to change, dead weight deletes.
+- The codebase is the next agent's memory: a workaround or deprecated path left in place reads as the pattern to copy — deleting it is part of the refactor, not optional cleanup.
 
 ## 2. Plan
 
