@@ -37,7 +37,7 @@ flowchart TD
     TRV --> OWD
 ```
 
-`refactor`, `skill-creation`, and `code-modernize` load on their own triggers: behavior-frozen restructuring, capturing a repeated workflow as a skill, and modernizing code in any popular language through the ecosystem's own fixers.
+`refactor`, `skill-creation`, and `code-modernize` load on their own triggers: behavior-frozen restructuring (including speeding up a measured hot path without breaking public interfaces, and moving code to the layer it belongs in), capturing a repeated workflow as a skill, and modernizing code in any popular language through the ecosystem's own fixers.
 
 ## Architecture
 
@@ -66,6 +66,7 @@ AGENTS.md                  # the entry point (doctrine)
 CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
   plan/  verify/  review/  refactor/  skill-creation/  swe/  code-modernize/
+  refactor/references/     # deep procedure loaded on demand (performance, structure)
 scripts/install.sh         # host-aware installer (the only host-specific code)
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .cursor-plugin/            # Cursor plugin + marketplace manifests
@@ -80,7 +81,7 @@ gemini-extension.json      # Gemini CLI extension manifest
 | `plan` | Scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. Interviews the user, writes the plan artifact, stops for approval. |
 | `verify` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. |
 | `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; trusts the author's evidence (re-running claims is `verify`). |
-| `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Not for new features. |
+| `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Also covers speeding up a measured hot path without breaking public interfaces (profile, freeze the surface, replay recorded calls, swap reversibly) and moving code to the layer it belongs in (dependency direction, layout variants, executable gate). Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. |
 | `code-modernize` | Modernizing code to current idioms in any popular language — "run go fix / ruff / clippy / clang-tidy / rubocop / rector / OpenRewrite", a language-version upgrade, old-style patterns, deprecation warnings. Toolchain-driven, so it stays fresh across releases. Not for structural refactors. |

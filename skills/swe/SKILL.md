@@ -83,7 +83,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 ## 9. Performance, only where measured
 
-Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature.
+Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The speed-path workflow itself — profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill.
 
 - Preallocate collections when the final size is known or estimable; reuse buffers in loops instead of reallocating — fewer allocations, less GC pressure, predictable latency.
 - Batch or buffer expensive per-item calls (syscalls, RPCs, DB writes) to amortize fixed cost; bound batches by size and time, flush on shutdown — an unflushed batch is lost data. Skip batching when per-item latency or immediate durability is the requirement.
