@@ -1,6 +1,9 @@
 ---
 name: refactor
 description: Use to restructure correct-but-unclear, unsafe, or slow code without changing observable behavior — when behavior must stay frozen while the shape changes, when a measured hot path needs work after correctness is proven, or when code sits in the wrong layer. Covers "speed up a slow part without breaking public interfaces" — profile the real workload, freeze the public surface, prove it by replaying recorded calls, swap it reversibly. Not for new features or behavior-changing fixes.
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Refactor Without Behavior Change
@@ -8,6 +11,21 @@ description: Use to restructure correct-but-unclear, unsafe, or slow code withou
 Restructure code while observable behavior stays frozen. Measure before and after, keep only what the data supports, and do performance work only after correctness is proven.
 
 Three tracks, one spine: **shape** (how the code is put together), **speed** (a measured hot path), and **structure** (where the code sits in the layers). The spine is shared; the speed and structure tracks add their own gates.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Track | shape · speed · structure | shape | the track the request names |
+| Target | the files or symbols in scope | the code the request names | every caller of a moved symbol |
+| Boundary | one module · a package or service | one module | a package or service |
+| Baseline | the existing tests · a recorded call corpus | the existing tests | a recorded call corpus on the speed track |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Analyze
 
@@ -66,3 +84,19 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 - Speed track: add the end-to-end gain, the per-call gain, the noise band, and the one-line undo.
 - Structure track: add the gate's exit code observed after the last edit, the layers touched, and the violation instances left outside the scope.
 - Hand back when no reproducible baseline exists, public behavior cannot be restored in scope, or scope expands past the locked plan.
+
+```markdown
+## Verdict
+BEHAVIOR PRESERVED | REVERTED | HANDED BACK - [one line]
+Behavior evidence: [command] -> [output]
+Before: [metric]  After: [metric]  Delta: [value]  Noise band: [value]
+Layers touched: [list]
+Gate exit code: [code]
+Violations left outside scope: [list]
+Undo: [one line]
+```
+
+## Gotchas
+- diff mixes move and behavior edit cannot be reviewed as refactor — split it.
+- Renaming during structure change turns every reviewer hunk into lookup — rename separately.
+- Noise grows with machine load, so an A/A run must precede an A/B run or delta means nothing.

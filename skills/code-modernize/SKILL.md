@@ -1,11 +1,29 @@
 ---
 name: code-modernize
 description: Use when writing or modernizing code to a language's current idioms and best practices — "modernize this", "write this idiomatically", "is this the modern way", "use the latest <lang> features", "upgrade the language target", "run go fix / ruff / clippy / clang-tidy / rubocop / rector / OpenRewrite / dotnet format", an old-style pattern, or a deprecation warning. Auto-discovers the target version and current idiom catalog from the project's toolchain and release notes — never version-pinned, so it stays fresh across releases. Complements swe (general craft). Not for structural refactors or behavior-changing features (→ refactor skill).
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Write and Modernize to Current Idioms
 
 The toolchain owns the catalog; this skill owns only the procedure. Never hardcode or recall rule lists, version tables, or before/after pairs — they rot every release. Discover the target and the current idiom catalog live from the project's manifest, toolchain, and release notes (§1). That delegation is what keeps this skill fresh. It serves two jobs: writing new code to the language's current best practice (§2), and modernizing existing code (§3–§7).
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Mode | inline — the file or feature in scope · a full sweep | inline | a full sweep |
+| Languages | the ecosystems to touch | the ecosystem of the file in scope | every ecosystem the project declares |
+| Fix class | safe only · safe and unsafe, reviewed | safe only | safe and unsafe, reviewed |
+| Target version | keep the declared target · propose a bump | keep the declared target | propose a bump, with approval |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Establish the target, then route
 
@@ -48,6 +66,15 @@ When authoring new code, write to the target's current idioms directly — don't
 - Split the review burden by rule family/analyzer when the diff is large; the reference names the suppression knobs.
 - Incremental beats big-bang on a legacy codebase: raise the target one level/version at a time, review a small diff, merge, repeat (Rector levels, OpenRewrite per-LTS recipes, ESLint rule-by-rule).
 
+```markdown
+- [ ] Target and fixer confirmed from the manifest, not from recall
+- [ ] Preview or clean-tree diff read before applying
+- [ ] One run per build configuration
+- [ ] Fixers re-run to a fixed point
+- [ ] Build, lint, and tests green after the sweep
+- [ ] Diff reviewed for lost comments, orphaned helpers, and residue
+```
+
 ## 5. Verify
 
 - Run the project's own build + lint + test commands. A fixer's output is not proof of correctness.
@@ -66,3 +93,13 @@ A fixer reporting nothing does not mean the code is modern: coverage is partial 
 ## 7. Report
 
 Hand over the diff plus evidence (commands and their output), opportunities noted but not applied, and every skipped step named.
+
+```markdown
+## Modernization report
+Target: [language + where version came from]
+Fixers run: [command] -> [exit code]
+Diff: [files changed, rules applied]
+Behavior: [unchanged - evidence]
+Opportunities noted, not applied: [item + benefit]
+Skipped: [step + why]
+```

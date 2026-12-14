@@ -1,15 +1,32 @@
 ---
 name: plan
 description: Use when a task needs a plan before any change — scope is ambiguous, actions are irreversible or outward-facing, or the user asked for a plan. Interviews the user, writes the plan artifact, and holds the stop-for-approval gate.
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Plan First
 
 Use this before any change when scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. The output is one plan artifact and a stop for approval, never code yet.
 
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Scope | what the plan must cover — goal, files, systems | the ask as stated | the ask plus what only the user can settle |
+| Depth | design only · design plus ordered steps and a check per step | design plus ordered steps | design plus ordered steps and a check per item |
+| Plan artifact | in the chat · a file in the repo (path) | in the chat | a file in the repo when the repo keeps plans |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
+
 ## 1. Interview first
 
-- Ask one question at a time, each carrying your recommended answer, until you could write the spec without guessing.
+- Full path: ask one question at a time, each carrying your recommended answer, until you could write the spec without guessing. Lite path: infer what the repo answers and write the assumptions into the artifact instead of asking.
 - Prefer a choice between concrete options over an open question, because a menu is easier to answer than a blank page.
 - Skip questions the repo already answers: read the code, the manifests, and the history first.
 - Stop interviewing when more answers cannot change the plan.
@@ -23,6 +40,38 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 - Done-when: each item named with the check that confirms it.
 - Exactly one recommendation, not a menu of approaches.
 - For parallel work, the units, each unit's owned files, and each unit's done check.
+
+```markdown
+# [Goal]
+
+## Completion criteria
+- [ ] [criterion] -> check: [command or observation]
+
+## Context
+
+[files, systems, and the code the change touches]
+
+## Approach
+
+[the shape before the code: entities, where the change fits, ordered steps]
+
+## Constraints
+
+[what must not change; scope and environment limits]
+
+## Done-when
+| Item | Check | Pass signal |
+| --- | --- | --- |
+| [item] | [command or observation] | [what proves it passed] |
+
+## Parallel units (only when work fans out)
+| Unit | Owned files | Done check |
+| --- | --- | --- |
+| [unit] | [files] | [check] |
+
+## Authorization needed
+- [ ] [outward or irreversible step] -> quote user's words
+```
 
 ## 3. Validate the plan
 

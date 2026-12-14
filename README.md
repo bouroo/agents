@@ -6,7 +6,7 @@ A lean shared setup for autonomous coding agents — agnostic of programming lan
 
 - **One source of truth.** `AGENTS.md` holds the doctrine: intake, the work loop, checks, parallelism, memory discipline, sessions, unattended runs. Host-specific files (e.g. `CLAUDE.md`) just point at it.
 - **Four forced lines at decision points.** `ASK:` before the first edit, `INTENT:` before a behavior-changing edit, `AUTH:` before any outward/irreversible effect, `OWED:` closing every report.
-- **Skills load on demand.** Names and triggers live in the entry point; bodies load only when the trigger holds, so procedures stay out of the always-loaded context.
+- **Skills load on demand.** Names and triggers live in the entry point; bodies load only when the trigger holds, so procedures stay out of the always-loaded context. `swe` applies automatically and silently; the rest run in lite scope on their trigger and ask for their options when invoked by name.
 - **Scope precedence.** Organization → project → personal: the closest instruction file wins on conflict.
 
 ## Methodology
@@ -85,6 +85,15 @@ gemini-extension.json      # Gemini CLI extension manifest
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. |
 | `code-modernize` | Modernizing code to current idioms in any popular language — "run go fix / ruff / clippy / clang-tidy / rubocop / rector / OpenRewrite", a language-version upgrade, old-style patterns, deprecation warnings. Toolchain-driven, so it stays fresh across releases. Not for structural refactors. |
+
+Two invocation modes, declared per skill in `metadata.invocation`:
+
+| Mode | Behavior |
+| --- | --- |
+| `auto` + `full` | The skill applies on its trigger, silently — `swe` is the only one. |
+| `dual` + `lite` | On its trigger the skill runs in lite scope: the smallest safe subset of its work, no questions. Invoked by name it confirms its options and runs at full scope. |
+
+Lite scope means: no behavior-changing action, no scope wider than the trigger, no check that mutates the repo or reaches outside it.
 
 ## Install
 

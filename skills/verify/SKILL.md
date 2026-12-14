@@ -1,11 +1,28 @@
 ---
 name: verify
 description: Use after completing substantive work, before claiming any work is done, or whenever a report or agent claims work is complete. Two entry modes share one mechanism — judge a completion report, or bring a working tree green through the gate pipeline — always by running checks and reading outputs. Merge judgment on a diff is the review skill.
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Verify Completion
 
 Two entry modes share one mechanism: judge a completion report, or bring a working tree green. Both run checks and read outputs; neither trusts a summary, including your own.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Mode | judge a completion report · bring a working tree green | judge a report when one was given, else green | the mode the request names |
+| Scope | the changed files · the named target · the whole project | the changed files | the whole project or the named target |
+| Stakes | standard · high — a mutation probe plus one end-to-end path | standard | high |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Claims, not facts
 
@@ -49,6 +66,18 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 
 - One verdict — VERIFIED / VERIFIED WITH CAVEATS / REFUTED — outcome first, with honest caveats.
 - Report each stage in the fixed shape `stage | command | exit | result`, so the result is machine-scannable.
+
+```markdown
+| Stage | Command | Exit | Result |
+| --- | --- | --- | --- |
+| format | `make fmt` | 0 | pass |
+
+## Verdict
+VERIFIED | VERIFIED WITH CAVEATS | REFUTED - [one line]
+Caveats: [each gap and its impact]
+Skipped: [each stage not run, and why]
+```
+
 
 ## 9. Gotchas
 

@@ -1,11 +1,28 @@
 ---
 name: review
 description: Use when a change is written and someone must decide whether it merges — a diff must be judged for correctness, safety, tests, security, and structure, reported by severity with one verdict. Read-only; trusts the author's evidence (re-running claims is the verify skill).
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Review a Change
 
 Review the current changes by severity and end at one verdict. This pass is read-only and trusts the author's evidence; adversarial re-running is the verify skill's job.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Scope | the working tree · staged only · a branch against a base · named paths | the working tree | a branch against a base, or named paths |
+| Base | the ref a branch is diffed against | the upstream merge base | the ref the user names |
+| Depth | the full rubric · correctness and security only | correctness and security only | the full rubric |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Read-only pass
 

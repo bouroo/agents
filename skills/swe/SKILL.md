@@ -1,11 +1,16 @@
 ---
 name: swe
-description: Use when writing, implementing, reviewing, or refactoring code in any language — craft best practices for clarity, naming, errors, trust boundaries, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors, accessibility, ui-sdk). Auto-applies to related engineering work; the project's own conventions and linters win on conflict. Craft knowledge, not a workflow stage (plan/verify/review/refactor own those).
+description: Use when writing, implementing, reviewing, or refactoring code in any language — craft best practices for clarity, naming, errors, trust boundaries, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors, accessibility, ui-sdk). Auto-executes on any code you write, change, review, or refactor — applies silently, never asks; the project's own conventions and linters win on conflict. Craft knowledge, not a workflow stage (plan/verify/review/refactor own those).
+metadata:
+  invocation: auto
+  auto_scope: full
 ---
 
 # Software Engineering Craft
 
 Cross-language principles for code an agent would otherwise get wrong. Formatting belongs to the project's formatter and linters; this skill owns the judgment they cannot. The project's declared ceiling and prevailing idiom win over any rule here — a construct newer than the ceiling is a break, not an improvement.
+
+**Auto-execute.** This skill carries craft judgment, not a procedure with choices: apply it silently to every code change and never interrupt to ask. Its only gate is the project's own formatter, linter, type-check, and tests.
 
 ## 1. Fit the project
 
