@@ -35,7 +35,7 @@ Review the current changes by severity and end at one verdict. This pass is read
 - Safety and error handling: none swallowed, no branching on error strings.
 - Tests: happy, error, and boundary paths, asserting behavior rather than implementation details.
 - Security: input validation, authorization, and no logged or committed secrets.
-- Performance: flag only with measurement or a clear algorithmic concern.
+- Performance: flag only with measurement or a clear algorithmic concern. A diff that adds a lock, a copy, a query per row, or a wider critical section without a measurement is a finding on its own.
 - Readability and consistency with the surrounding convention.
 - Simplicity: flag only where you can name what it buys.
 - Structure and reuse: duplicated logic that will drift, and a module needing "and" to describe itself.

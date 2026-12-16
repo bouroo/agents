@@ -38,6 +38,7 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 - Approach: the design before the code — the entities touched, where the change fits, and the ordered steps — so generation translates an agreed shape, not a guess.
 - Constraints: what must not change, plus the limits on scope and environment.
 - Done-when: each item named with the check that confirms it.
+- A performance goal names the metric, the workload, and the number — `p99 latency at 500 rps` is checkable, `make it faster` is not.
 - Exactly one recommendation, not a menu of approaches.
 - For parallel work, the units, each unit's owned files, and each unit's done check.
 

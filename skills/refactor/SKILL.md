@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Use to restructure correct-but-unclear, unsafe, or slow code without changing observable behavior — when behavior must stay frozen while the shape changes, when a measured hot path needs work after correctness is proven, or when code sits in the wrong layer. Covers "speed up a slow part without breaking public interfaces" — profile the real workload, freeze the public surface, prove it by replaying recorded calls, swap it reversibly. Not for new features or behavior-changing fixes.
+description: Use to restructure correct-but-unclear, unsafe, or slow code without changing observable behavior — when behavior must stay frozen while the shape changes, when a measured hot path needs work after correctness is proven, or when code sits in the wrong layer. Also covers finding the bottleneck behind a slow path (telemetry to profile to trace to benchmark to load test) and "speed up a slow part without breaking public interfaces" — profile the real workload, freeze the public surface, prove it by replaying recorded calls, swap it reversibly. Not for new features or behavior-changing fixes.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -32,7 +32,7 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 - Map the target, its dependencies, and its call sites in one read pass.
 - Name the smell, not the symptom: duplication consolidates to one owner, mixed responsibilities split along reasons to change, dead weight deletes.
 - The codebase is the next agent's memory: a workaround or deprecated path left in place reads as the pattern to copy — deleting it is part of the refactor, not optional cleanup.
-- Speed track: profile the workload the user actually runs, not the test suite, and separate self time from callee and I/O time — a function waiting on a database is not fixed by rewriting its body.
+- Speed track: find the bottleneck before choosing the candidate — the ladder in `references/performance.md` runs from telemetry to a load test, because a profile of code nobody calls proves nothing. Profile the workload the user actually runs, not the test suite, and separate self time from callee and I/O time — a function waiting on a database is not fixed by rewriting its body.
 - Structure track: read `references/structure.md` when the target is layout — a file in the wrong layer, a module mixing layers, a dependency pointing the wrong way. It fixes the layer vocabulary, the dependency direction, the four layout variants, and the naming rules; a per-language file under `references/` spells them for one ecosystem and names the executable gate.
 
 ## 2. Plan
@@ -40,6 +40,7 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 - Lock the scope, list the unknowns, and fix the regression thresholds later comparisons must meet.
 - State the `INTENT:` line first, before any edit.
 - Speed track: name the target, the Amdahl ceiling (the best end-to-end gain available at that function's share of the run), and the public surface that must not change. A candidate under roughly 2% of the run cannot show a win — report that instead of optimizing it.
+- Speed track: name the trade the request takes — processor time against memory footprint, throughput against per-request latency, speed against readability — plus the target number. Readable, maintainable code wins by default; a measurement is what overrides it, and "not worth optimizing" is a legitimate answer.
 - Structure track: name the layer the code belongs in and the one dependency direction that must hold. Keep the project's existing layout variant and fix only the violations in the code you touch; never mix two variants in one tree.
 
 ## 3. Baseline before touching code
@@ -55,6 +56,7 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 - Prove equivalence by replaying recorded calls, not by reasoning about the code: identical results on the corpus and on the edge corpus, held-out calls included, and the recordings are never edited to make a mismatch pass.
 - Keep the old path selectable — a flag or environment kill switch reverts without a rebuild — and keep the new path off until every recorded case passes and it is faster per call.
 - Report both numbers: per-call and end-to-end. A delta inside the noise band is **inconclusive**, which is a verdict, not a quiet success.
+- Speed track: a fix that changes behavior — a query, a pool size, a timeout, a concurrency limit — is not this track. The measurement gates still apply, and the change needs its own `INTENT:` line and the user's `AUTH:` words before it reaches production.
 
 ## 5. Structure path — right layer, same behavior
 
@@ -81,7 +83,7 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 ## 9. Verdict
 
 - Report BEHAVIOR PRESERVED / REVERTED / HANDED BACK, with before-and-after evidence: command, output, and delta.
-- Speed track: add the end-to-end gain, the per-call gain, the noise band, and the one-line undo.
+- Speed track: add the end-to-end gain, the per-call gain, the noise band, the one-line undo, and the load-test outcome when one ran.
 - Structure track: add the gate's exit code observed after the last edit, the layers touched, and the violation instances left outside the scope.
 - Hand back when no reproducible baseline exists, public behavior cannot be restored in scope, or scope expands past the locked plan.
 

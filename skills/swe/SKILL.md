@@ -66,6 +66,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 - Acquire, then schedule release immediately (`defer`/`finally`/`using`/context manager); report close/flush errors when durability matters.
 - Timeout every external call; limit everything (pool sizes, queue depths, buffers); retry with backoff and a cancellation check between attempts.
+- Size a connection pool to what the dependency can serve, not to what it defaults to — open, idle, and lifetime are tunables, and the defaults rarely fit production.
 - Stream large data; never load an unbounded set into memory.
 - Avoid implicit global state and init-time side effects; use explicit constructors and inject dependencies so code is testable. Create your own configured instances of framework clients/routers — shared defaults can be invisibly mutated by any imported package.
 - Keep the entrypoint thin: it alone reads flags/env/args, wires config, and handles exit; core logic takes explicit inputs and returns data or errors — never prints, exits, or reads the environment deep in the call tree.
@@ -73,6 +74,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 ## 7. Concurrency
 
 - Every concurrent task needs an owner, a stop signal, and a way to wait — no fire-and-forget.
+- More concurrency is not more speed: past a point, coordination overhead and contention make a program slower while it looks busier. Add workers only against a measurement.
 - Prefer ownership transfer (message passing) over shared mutable state; protect shared state with the right primitive; send copies, not shared references.
 - Propagate cancellation and wait on the done signal; bound spawning rather than growing unbounded. Confine tasks to the scope that spawned them — they finish before the enclosing function returns; on first failure, cancel siblings and surface that error.
 - For read-heavy, write-light shared state (config, routing tables), publish immutable snapshots — deep-copied at construction, including nested maps/slices — and swap the reference atomically; readers need no locks.
@@ -88,11 +90,12 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 ## 9. Performance, only where measured
 
-Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The speed-path workflow itself — profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill.
+Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The workflow that produces the evidence — localize the bottleneck, profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill; read `references/performance.md` for the technique catalog it applies to.
 
 - Preallocate collections when the final size is known or estimable; reuse buffers in loops instead of reallocating — fewer allocations, less GC pressure, predictable latency.
 - Batch or buffer expensive per-item calls (syscalls, RPCs, DB writes) to amortize fixed cost; bound batches by size and time, flush on shutdown — an unflushed batch is lost data. Skip batching when per-item latency or immediate durability is the requirement.
 - Benchmark before and after; a change without a measured delta is a guess.
+- One allocation is not a defect and one profile hit is not a rewrite: work the paths the profile flagged, not every allocation, and keep readable code unless the measurement says otherwise.
 
 ## 10. Leave it green
 
