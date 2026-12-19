@@ -1,4 +1,4 @@
-# Java project structure
+# Java project structure — read when the target is a Java project and the layout is in question
 
 
 This file instantiates the language-neutral structure rules in [structure.md](structure.md) for Java. Layer names, dependency direction, layout variants, and migration rules come from that file; read it first, then apply the package and JPMS spelling, the interface-port rules, and the executable gate below.

@@ -1,4 +1,4 @@
-# Rust project structure
+# Rust project structure — read when the target is a Cargo project and the layout is in question
 
 This file instantiates the language-neutral structure rules in [structure.md](structure.md) for Rust. Layer names, dependency direction, layout variants, and migration rules come from that file; read it first, then apply the crate and module spelling, the trait port rules, and the executable gate below.
 

@@ -1,4 +1,4 @@
-# TypeScript project structure
+# TypeScript project structure — read when the target is a TypeScript project and the layout is in question
 
 
 This file instantiates the language-neutral structure rules in [structure.md](structure.md) for TypeScript. Layer names, dependency direction, layout variants, and migration rules come from that file; read it first, then apply the workspace and package spelling, the interface-port rules, and the executable gate below.

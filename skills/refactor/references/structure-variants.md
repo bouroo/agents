@@ -1,4 +1,4 @@
-# Layout variants, audit checklist, enforcement
+# Layout variants, audit checklist, enforcement — read when choosing a layout variant or auditing an existing project
 
 Four layout variants, stated in language-neutral layer names: `domain`, `port`, `usecase`,
 `handler` (driving adapter), `adapter` (driven adapter), `shared`, `service`. Each language

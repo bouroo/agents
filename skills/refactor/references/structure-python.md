@@ -1,4 +1,4 @@
-# Python project structure
+# Python project structure — read when the target is a Python project and the layout is in question
 
 
 This file instantiates the language-neutral structure rules in [structure.md](structure.md) for Python. Layer names, dependency direction, layout variants, and migration rules come from that file; read it first, then apply the package spelling, the `Protocol` port rules, and the executable gate below.

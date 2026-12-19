@@ -1,4 +1,4 @@
-# Go project structure
+# Go project structure — read when the target is a Go module and the layout is in question
 
 
 This file instantiates the language-neutral structure rules in [structure.md](structure.md) for Go. Layer names, dependency direction, layout variants, and migration rules come from that file; read it first, then apply the package and module spelling, the interface-satisfaction rules, and the executable gate below.
