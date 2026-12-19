@@ -10,12 +10,12 @@
   "repository": "https://github.com/bouroo/agents",
   "license": "Apache-2.0",
   "skills": [
-    "skills/plan/SKILL.md",
-    "skills/verify/SKILL.md",
-    "skills/review/SKILL.md",
+    "skills/plan",
+    "skills/verify",
+    "skills/review",
     "skills/refactor",
-    "skills/skill-creation/SKILL.md",
-    "skills/swe/SKILL.md",
+    "skills/skill-creation",
+    "skills/swe",
     "skills/code-modernize"
   ]
 }

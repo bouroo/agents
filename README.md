@@ -67,6 +67,8 @@ CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
   plan/  verify/  review/  refactor/  skill-creation/  swe/  code-modernize/
   refactor/references/     # deep procedure loaded on demand (performance, structure)
+  swe/references/          # performance catalog, shortcut ledger
+  verify/references/       # measured-impact rules
 scripts/install.sh         # host-aware installer (the only host-specific code)
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .cursor-plugin/            # Cursor plugin + marketplace manifests

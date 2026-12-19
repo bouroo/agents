@@ -58,7 +58,7 @@ Order by what hurts first: correct, safe, holds under load, tested, fast, lean. 
 - NIT (style, optional) and SUGGESTION (an optional alternative) never block.
 - Every finding carries a location, a concrete case — this input or situation leads to this wrong result — and the smallest resolution. No case, no finding.
 - No style taste, no "consider", no vague worries.
-- A deliberate deferral marked `shortcut: <ceiling>, <upgrade path>` is a decision, not a finding — unless the expected load already crosses the ceiling.
+- A deliberate deferral marked `shortcut: <ceiling>, <when to upgrade>` is a decision, not a finding — unless the expected load already crosses the ceiling.
 
 ## 5. Chase only correctness
 

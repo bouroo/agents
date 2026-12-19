@@ -44,7 +44,8 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 - Code: delete comments that restate the code, boilerplate "for later", wrappers/factories/config with a single caller, and generic names — prefer deletion over addition.
 - Workarounds: a quick fix with a justifying comment reads as the established pattern, and each copy makes the next copy more likely — fix the cause and delete the siblings rather than leave an annotated hack.
-- Shortcuts: a deliberate deferral carries its limit in the code — `shortcut: <the ceiling>, <when to upgrade>`. Without that line it is an untracked shortcut, and the next agent copies it as the pattern.
+- Shortcuts: a deliberate deferral carries its limit in the code — `shortcut: <ceiling>, <when to upgrade>`. Without that line it is an untracked shortcut, and the next agent copies it as the pattern.
+- Read `references/shortcut-ledger.md` when the task is to find, list, or audit the deliberate shortcuts left in a repo: it carries the scan command, the row format, and the rot flag.
 - Unrequested markdown: a doc invented to justify a decision, or a one-off correction written down as a permanent rule, is slop; delete it or turn it into a check.
 - Words: cut AI vocabulary (additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant) and abstract metaphor nouns (substrate, nexus, scaffolding, paradigm, flywheel); say "use", not "utilize"/"leverage"; name the mechanism or the number, not how it feels.
 - Text: no trailing "-ing" filler ("ensuring…"), vague attribution, "not just X but Y", forced triples, generic conclusions, praise/chatbot openers, or decorative emojis; at most one hedge, active voice, one idea per sentence, plain words.
@@ -102,7 +103,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 ## 9. Performance, only where measured
 
-Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The workflow that produces the evidence — localize the bottleneck, profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill; read `references/performance.md` for the technique catalog it applies to.
+Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The evidence workflow that produces the measurement lives in the `refactor` skill; read `references/performance.md` for the technique catalog it applies to.
 
 - Preallocate collections when the final size is known or estimable; reuse buffers in loops instead of reallocating — fewer allocations, less GC pressure, predictable latency.
 - Batch or buffer expensive per-item calls (syscalls, RPCs, DB writes) to amortize fixed cost; bound batches by size and time, flush on shutdown — an unflushed batch is lost data. Skip batching when per-item latency or immediate durability is the requirement.
