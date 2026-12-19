@@ -87,6 +87,7 @@ A fixer reporting nothing does not mean the code is modern: coverage is partial 
 
 - Fetch the target version's release notes and walk deprecations the tool has no fixer for: stdlib absorbing popular third-party packages, removed APIs, crypto/security migrations.
 - Judgment-call migrations (third-party logger swap, JSON library semantics, dependency/framework major upgrades) are behavior-relevant: state the `INTENT:` line, verify against real payloads and tests, get approval — not a mechanical sweep.
+- An abstraction with one implementation, a wrapper that only passes calls through, or a factory with one product is a deletion, not a migration target.
 - Renames and deprecated-API replacements go through language-aware tooling (LSP rename, codemods), not grep/sed sweeps that miss call sites.
 - Prioritize: safety and correctness (deprecated crypto, path traversal, loop-variable capture) → readability (modern syntax, stdlib helpers) → gradual (logging, iterators, tooling).
 

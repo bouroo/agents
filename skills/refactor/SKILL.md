@@ -31,6 +31,7 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 
 - Map the target, its dependencies, and its call sites in one read pass.
 - Name the smell, not the symptom: duplication consolidates to one owner, mixed responsibilities split along reasons to change, dead weight deletes.
+- Split by job, never by line count, and never into helpers that exist only to make a function shorter.
 - The codebase is the next agent's memory: a workaround or deprecated path left in place reads as the pattern to copy — deleting it is part of the refactor, not optional cleanup.
 - Speed track: find the bottleneck before choosing the candidate — the ladder in `references/performance.md` runs from telemetry to a load test, because a profile of code nobody calls proves nothing. Profile the workload the user actually runs, not the test suite, and separate self time from callee and I/O time — a function waiting on a database is not fixed by rewriting its body.
 - Structure track: read `references/structure.md` when the target is layout — a file in the wrong layer, a module mixing layers, a dependency pointing the wrong way. It fixes the layer vocabulary, the dependency direction, the four layout variants, and the naming rules; a per-language file under `references/` spells them for one ecosystem and names the executable gate.

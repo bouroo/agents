@@ -28,17 +28,21 @@ Review the current changes by severity and end at one verdict. This pass is read
 
 - Review the current changes; a clean tree with nothing to diff means report there is nothing to review and stop.
 - Never fabricate a diff to review.
+- A reviewer that watched the work being written rationalizes it. When the harness can spawn a reviewer with no conversation context, that reviewer produces the findings; otherwise the report states that the review was not independent.
 
 ## 2. Rubric — one read pass over the diff plus touched neighbors
 
-- Correctness and spec parity: off-by-one, null and edge handling, races, leaks — and behavior matching the request, not merely passing checks.
-- Safety and error handling: none swallowed, no branching on error strings.
-- Tests: happy, error, and boundary paths, asserting behavior rather than implementation details.
+Order by what hurts first: correct, safe, holds under load, tested, fast, lean. Lean comes last because it never outranks a defect, but it still counts — every line someone must read, test, and maintain later is a cost.
+
+- Correctness and spec parity: off-by-one, null and edge handling, races, leaks — and behavior matching the request, not merely passing checks. At every limit, try the values just below and just above it, and check the result against the rule the code itself follows.
+- Safety and error handling: none swallowed, no branching on error strings, writes in the right order, no data lost on a failed step.
+- Load: fine for one user, wrong for many — check-then-write races, per-process state that must be shared, memory or lists that only grow, a query per item, O(n²) on big input.
 - Security: input validation, authorization, and no logged or committed secrets.
+- Tests: happy, error, and boundary paths, asserting behavior rather than implementation details; risky new logic with no test that fails when it breaks.
 - Performance: flag only with measurement or a clear algorithmic concern. A diff that adds a lock, a copy, a query per row, or a wider critical section without a measurement is a finding on its own.
-- Readability and consistency with the surrounding convention.
-- Simplicity: flag only where you can name what it buys.
+- Lean: code that should not exist or should be smaller — dead code, unused options, speculative features; a helper the repo already has; a stdlib or platform feature a dependency duplicates; an abstraction with one implementation; near-copies that must change together; one function doing several unrelated jobs. Split by job, never by line count. Flag only where you can name what the smaller code buys.
 - Structure and reuse: duplicated logic that will drift, and a module needing "and" to describe itself.
+- Readability and consistency with the surrounding convention.
 
 ## 3. AI-residue tells
 
@@ -52,30 +56,35 @@ Review the current changes by severity and end at one verdict. This pass is read
 - MUST FIX (correctness bugs, security holes, data loss, broken builds) blocks merge.
 - SHOULD FIX (missing tests, material maintainability gaps) earns its place by naming the concrete harm.
 - NIT (style, optional) and SUGGESTION (an optional alternative) never block.
-- Every finding carries a location and a suggested resolution.
+- Every finding carries a location, a concrete case — this input or situation leads to this wrong result — and the smallest resolution. No case, no finding.
+- No style taste, no "consider", no vague worries.
+- A deliberate deferral marked `shortcut: <ceiling>, <upgrade path>` is a decision, not a finding — unless the expected load already crosses the ceiling.
 
 ## 5. Chase only correctness
 
 - A reviewer asked to find problems always finds something, so report the full list and block only on MUST FIX.
 - Pursuing every NIT manufactures over-engineering, so treat NIT and SUGGESTION as optional by definition.
+- A lean finding proposes the smallest fix, and a fix that deletes code beats one that adds a layer.
 - A finding that recurs across reviews wants a lint rule or API change, not another comment; the check outlives the reviewer's attention.
 
 ## 6. Verdict
 
 - One verdict — APPROVE / REQUEST CHANGES / BLOCKED — with a one-line justification, in this fixed template.
+- Number the findings across all groups, so the user can say "fix 2 and 5".
 
 ```
 ### MUST FIX
-- [ ] [file:line] issue -> suggested resolution
+1. [file:line] issue -> suggested resolution
 ### SHOULD FIX
-- [ ] [file:line] issue -> suggested resolution
+2. [file:line] issue -> suggested resolution
 ### NIT
-- [ ] [file:line] nit
+3. [file:line] nit
 ### SUGGESTION
-- [ ] [file:line] optional idea
+4. [file:line] optional idea
 
 ## Verdict
 APPROVE | REQUEST CHANGES | BLOCKED - one-line justification
+Not checked: [what you could not read, run, or confirm]
 ```
 
 ## 7. Gotchas

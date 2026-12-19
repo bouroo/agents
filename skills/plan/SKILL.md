@@ -33,7 +33,7 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 
 ## 2. Write the plan artifact
 
-- Goal, with completion criteria.
+- Goal, restated in one or two sentences, with completion criteria.
 - Context: the files and systems the work touches.
 - Approach: the design before the code — the entities touched, where the change fits, and the ordered steps — so generation translates an agreed shape, not a guess.
 - Constraints: what must not change, plus the limits on scope and environment.
@@ -84,6 +84,7 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 ## 4. Stop for approval
 
 - Approval is the user's words; a clean tree or a green build authorizes nothing.
+- Name the outward and irreversible steps that need those words before the artifact, not after the approval.
 - After approval, implement in a fresh context from the plan, not from the conversation that wrote it.
 
 ## 5. After implementation

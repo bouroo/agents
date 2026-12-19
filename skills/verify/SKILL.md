@@ -57,6 +57,7 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 - A step skipped but reported done.
 - "All tests pass" with no command or output shown.
 - Checks green on the wrong feature — the suite passes but the change does not do what the user asked.
+- A savings, speedup, or simplification claim with no measured baseline behind it. The version that was never built has no baseline to compare against, so report the measured number and never a per-repo saving.
 
 ## 7. Batch or destructive operations
 

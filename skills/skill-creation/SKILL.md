@@ -34,6 +34,8 @@ A skill captures a repeated workflow so its procedure loads only when the trigge
 
 - `name` is lowercase with hyphens and short; `description` states what the skill does and when to use it, with trigger phrases a user would actually say.
 - `metadata.invocation` and `metadata.auto_scope` declare how the skill runs: `auto`/`full` applies silently on its trigger; `dual`/`lite` applies lite on its trigger and full when invoked by name.
+- A skill with an outward or irreversible effect — pushing, posting, publishing, spending — runs `dual` and asks for the user's own words before the effect; it never takes the effect on its trigger.
+- The body states the skill's boundary: read-only, or exactly what it may mutate, so the agent knows what it may touch.
 
 ```markdown
 ---
@@ -81,6 +83,8 @@ A finished skill clears every line:
 - [ ] Every line survives "would the agent get this wrong without it?"
 - [ ] Body under 500 lines; detail moved to references/ with an explicit load condition
 - [ ] A template for every structured artifact it produces
+- [ ] The boundary stated: read-only, or exactly what it may mutate; an outward effect waits for the user's words
+- [ ] No number, saving, or speedup asserted that the skill did not measure
 - [ ] Gotchas only for facts that defy reasonable assumptions
 
 ## 9. In this setup

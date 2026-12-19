@@ -16,7 +16,17 @@ Cross-language principles for code an agent would otherwise get wrong. Formattin
 
 - Match the declared ceiling (manifests, engine/target directives, toolchain, CI matrix) and what neighbouring code does; read the project before importing a fresher idiom.
 - Keep idioms current within that ceiling: replace deprecated APIs and outdated patterns with their modern equivalents, grounded in the language/framework's official release notes, never memory. Run the ecosystem's fixer in diff first; do renames through language-aware tooling (LSP rename, codemod), not grep/sed sweeps that miss call sites.
-- Prefer the stdlib/framework built-in over a new dependency for what the ceiling already provides; a little copying beats a little dependency. Don't abstract before the pattern is stable.
+- Don't abstract before the pattern is stable.
+- Take the first option that fully works:
+  1. Does it need to exist? Name the flag, option, or flexibility nobody asked for in one line instead of building it.
+  2. Does this codebase already have it? Use the helper, component, service, or pattern the way the surrounding code uses it.
+  3. Does the stdlib or the platform have it?
+  4. Is it already in an installed dependency? Never add one for a few lines.
+  5. Is it one line a reader gets at a glance?
+  6. Otherwise the minimum that works.
+- Be minimal about the solution, never about the change: finish every part the change reaches — callers, tests, fixtures, config, exports, docs — and name what you deliberately left out.
+- Never cut these to save lines: validation at a trust boundary, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, and anything the user asked for.
+- Between options of equal size, take the one that is correct on edge cases.
 
 ## 2. Clarity over cleverness
 
@@ -34,6 +44,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 - Code: delete comments that restate the code, boilerplate "for later", wrappers/factories/config with a single caller, and generic names — prefer deletion over addition.
 - Workarounds: a quick fix with a justifying comment reads as the established pattern, and each copy makes the next copy more likely — fix the cause and delete the siblings rather than leave an annotated hack.
+- Shortcuts: a deliberate deferral carries its limit in the code — `shortcut: <the ceiling>, <when to upgrade>`. Without that line it is an untracked shortcut, and the next agent copies it as the pattern.
 - Unrequested markdown: a doc invented to justify a decision, or a one-off correction written down as a permanent rule, is slop; delete it or turn it into a check.
 - Words: cut AI vocabulary (additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant) and abstract metaphor nouns (substrate, nexus, scaffolding, paradigm, flywheel); say "use", not "utilize"/"leverage"; name the mechanism or the number, not how it feels.
 - Text: no trailing "-ing" filler ("ensuring…"), vague attribution, "not just X but Y", forced triples, generic conclusions, praise/chatbot openers, or decorative emojis; at most one hedge, active voice, one idea per sentence, plain words.
@@ -87,6 +98,7 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 - Table-driven with named cases; test names read as sentences stating the behavior. Writing the test dogfoods the API — awkward setup or naming is a design signal, not a test problem. Independent of execution order; parallelize independent tests.
 - Mock interfaces at the consumer, not concrete types; keep unit tests fast, isolated, deterministic; separate integration tests behind a tag/marker.
 - Cover error and edge paths, not just the happy path; coverage is a gap finder, not a target.
+- One test is enough where the logic needs one: a new branch, loop, parser, money, security, or data write leaves a small test that fails when it breaks. A trivial change needs none.
 
 ## 9. Performance, only where measured
 
