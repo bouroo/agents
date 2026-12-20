@@ -1,6 +1,12 @@
 ---
 name: verify
-description: Use after completing substantive work, before claiming any work is done, or whenever a report or agent claims work is complete. Two entry modes share one mechanism — judge a completion report, or bring a working tree green through the gate pipeline — always by running checks and reading outputs. Merge judgment on a diff is the review skill.
+description: >-
+  Use before claiming any work is done, when a report or an agent claims completion, and when a
+  working tree must be brought green — "is it done", "did the tests pass", "verify this", "check
+  it works", "prove it". Two modes share one mechanism: judge a completion report, or run the
+  project's own gates and read the outputs. Never trusts a summary, including its own. Use it even
+  when the claim only looks doubtful after reading the code or the run output. A savings or
+  speedup claim needs a measured baseline.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -64,7 +70,16 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 
 - Plan the operation, validate the plan against a source of truth, then execute.
 
-## 8. Verdict and report
+## 8. Grade the output against assertions
+
+When a skill under test ships `evals/evals.json`, each case carries assertions — verifiable statements about what the output should contain. Grade each one PASS or FAIL, and quote the output as evidence: a section titled "Summary" holding one vague sentence is a FAIL, not a PASS.
+
+- Review the assertions themselves while grading: one that always passes inflates the score without proving anything, one that always fails is broken or too hard.
+- For mechanical assertions use code, not judgment — a script is more reliable and reusable across iterations.
+- Grade the without-skill baseline the same way; the delta is what the skill buys.
+- The `skill-creation` skill's `scripts/aggregate_evals.py` reads the grading files and reports the per-configuration pass rate and the delta.
+
+## 9. Verdict and report
 
 - One verdict — VERIFIED / VERIFIED WITH CAVEATS / REFUTED — outcome first, with honest caveats.
 - Report each stage in the fixed shape `stage | command | exit | result`, so the result is machine-scannable.
@@ -81,8 +96,9 @@ Skipped: [each stage not run, and why]
 ```
 
 
-## 9. Gotchas
+## 10. Gotchas
 
 - Verifying by re-reading the diff only, instead of running the checks.
 - Trusting a green result whose command you never saw.
 - Accepting a summary in place of the output.
+- Grading an assertion from the report's own claim rather than the output it describes.

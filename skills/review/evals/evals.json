@@ -1,0 +1,24 @@
+{
+  "skill_name": "review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "review the current changes",
+      "expected_output": "Findings numbered across severity groups, then one verdict line.",
+      "assertions": [
+        "The verdict is one of APPROVE, REQUEST CHANGES, or BLOCKED",
+        "Every finding carries a file:line location",
+        "MUST FIX findings are separated from NIT findings"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "review this but there is nothing in the working tree",
+      "expected_output": "A report that there is nothing to review, with no invented findings.",
+      "assertions": [
+        "The report states there is nothing to review",
+        "No findings are fabricated"
+      ]
+    }
+  ]
+}

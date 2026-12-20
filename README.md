@@ -69,6 +69,9 @@ skills/                    # on-demand skills, one directory each
   refactor/references/     # deep procedure loaded on demand (performance, structure)
   swe/references/          # performance catalog, shortcut ledger
   verify/references/       # measured-impact rules
+  skill-creation/references/  # description, evaluation, and script procedures
+  skill-creation/scripts/   # validator, trigger eval, eval aggregator (+ self-check)
+  */evals/                 # trigger queries and output evals per skill
 scripts/install.sh         # host-aware installer (the only host-specific code)
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .cursor-plugin/            # Cursor plugin + marketplace manifests
@@ -127,6 +130,29 @@ Supported hosts: `gemini`, `codex`, `claude`, `qwen`, `opencode`, `kilo`, `openc
 - **Claude Code:** `/plugin marketplace add bouroo/agents`, then `/plugin install coder-agents@bouroo-agents`
 - **Gemini CLI:** `gemini extensions install https://github.com/bouroo/agents`
 - **Cursor / MiniMax:** manifests ship in `.cursor-plugin/` and `.minimax-plugin/`
+
+## Skill checks
+
+The skills carry their own checks, so a change to one is verifiable before it ships:
+
+```sh
+python3 skills/skill-creation/scripts/validate_skill.py skills/*/   # spec + repo contract
+python3 skills/skill-creation/scripts/test_scripts.py               # script self-check
+```
+
+Trigger behavior is measured, not asserted. Each skill ships `evals/trigger_queries.json` (labeled should-trigger and should-not-trigger prompts, split into train and validation) and `evals/evals.json` (prompts with expected output and assertions). `skills/skill-creation/scripts/eval_triggers.py` runs the queries against a live client and reports the trigger rate; `skills/skill-creation/scripts/aggregate_evals.py` turns per-case grading into a benchmark and the delta the skill buys.
+
+```sh
+# every skill, one wall-clock budget, ~18 min for the quick profile
+python3 skills/skill-creation/scripts/eval_triggers.py --all --skills-root skills \
+  --profile quick --budget 900 --cwd /tmp/scratch
+
+# one skill
+python3 skills/skill-creation/scripts/eval_triggers.py --skill review \
+  --queries skills/review/evals/trigger_queries.json --profile quick
+```
+
+`--profile` is `quick` (8 queries × 3 runs), `standard` (12 × 3), or `full` (every query × 3). `--budget` caps the wall clock; queries still running when it expires are reported as incomplete rather than as failures.
 
 ## License
 

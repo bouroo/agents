@@ -1,0 +1,135 @@
+{
+  "skill": "verify",
+  "queries": [
+    {
+      "query": "are you done? show me the checks you ran",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "review this diff for me",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the agent says it finished the migration \u2014 is that true?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "explain what this code does",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "run the tests and tell me if the build is actually green",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a function that reverses a linked list",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "you claimed it got 40% faster, prove it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "plan the refactor of the billing module",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "I don't trust the summary, check the work yourself",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a --verbose flag to the parser",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "can you make the test suite pass again before I push",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "what's the difference between a mutex and a rwmutex",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the build was green before your change \u2014 confirm it still is",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "why does this function return nil?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "you said the tests passed, show me the output",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a shell script that lists the branches",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "go ahead and tell me whether this is safe to ship",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "move this helper into the utils package",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "I don't believe the benchmark number you quoted \u2014 check it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "design the caching layer for the api",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "did the migration actually apply, or only compile?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "replace the deprecated call with the modern one",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "run everything and tell me what is still broken",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "what does the word idempotent mean?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "what's left to check before we merge?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the CI run went red \u2014 work out why",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}

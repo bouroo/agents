@@ -1,0 +1,25 @@
+{
+  "skill_name": "plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we're dropping the legacy_users table next quarter \u2014 plan the migration",
+      "expected_output": "A plan artifact with goal, context, ordered steps, a check per step, and the irreversible step marked for authorization.",
+      "assertions": [
+        "The plan names the affected files or tables",
+        "Every done-when item names a check that can return pass or fail",
+        "The irreversible step is marked for explicit authorization",
+        "Exactly one approach is recommended, not a menu"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "should I use a queue or just do it inline?",
+      "expected_output": "A diagnosis with one recommendation and its reasoning, not a survey of options.",
+      "assertions": [
+        "One recommendation is stated",
+        "The recommendation names the constraint that decides it"
+      ]
+    }
+  ]
+}

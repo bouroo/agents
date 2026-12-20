@@ -1,0 +1,24 @@
+{
+  "skill_name": "code-modernize",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "this go service still uses ioutil everywhere \u2014 modernize it",
+      "expected_output": "A diff replacing the deprecated API, with the target version sourced from the manifest and the fixer's output shown.",
+      "assertions": [
+        "The target version is read from the project's manifest, not recalled",
+        "The diff contains no deprecated import",
+        "The build and tests are run after the change"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can we move to the next language version?",
+      "expected_output": "The deprecation and compatibility sections of the release notes read first, and the bump proposed for approval rather than applied.",
+      "assertions": [
+        "The release notes' deprecation and removed-API sections are consulted",
+        "The bump is presented as needing approval, not applied silently"
+      ]
+    }
+  ]
+}

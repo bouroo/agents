@@ -1,6 +1,14 @@
 ---
 name: code-modernize
-description: Use when writing or modernizing code to a language's current idioms and best practices — "modernize this", "write this idiomatically", "is this the modern way", "use the latest <lang> features", "upgrade the language target", "run go fix / ruff / clippy / clang-tidy / rubocop / rector / OpenRewrite / dotnet format", an old-style pattern, or a deprecation warning. Auto-discovers the target version and current idiom catalog from the project's toolchain and release notes — never version-pinned, so it stays fresh across releases. Complements swe (general craft). Not for structural refactors or behavior-changing features (→ refactor skill).
+description: >-
+  Use when writing or modernizing code to a language's current idioms and best practices —
+  "modernize this", "write this idiomatically", "is this the modern way", "use the latest <lang>
+  features", "upgrade the language target", "run go fix / ruff / clippy / clang-tidy / rubocop /
+  rector / OpenRewrite / dotnet format", an old-style pattern, or a deprecation warning.
+  Auto-discovers the target version and current idiom catalog from the project's toolchain and
+  release notes — never version-pinned, so it stays fresh across releases. Complements swe
+  (general craft). Not for structural refactors or behavior-changing features (→ refactor
+  skill). Use it even when the old-style pattern only shows up after reading the file.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -104,3 +112,11 @@ Behavior: [unchanged - evidence]
 Opportunities noted, not applied: [item + benefit]
 Skipped: [step + why]
 ```
+
+## Gotchas
+
+- A fixer that reports nothing does not mean the code is modern — coverage is partial and curated, and some rewrites are excluded precisely because they can change behavior.
+- At an old declared target the newer-idiom fixers never fire; reading the version source first is what tells you whether anything would change.
+- A safe fix that changes behavior is a tool bug: revert that hunk and report it upstream, rather than working around it.
+- A fixer run over generated code edits output nobody reads — fix the generator instead.
+- One fixer run covers one build configuration; a project shipping several GOOS/GOARCH or framework variants needs a run each.

@@ -1,0 +1,24 @@
+{
+  "skill_name": "refactor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the checkout handler is slow \u2014 find the bottleneck and speed it up without breaking the api",
+      "expected_output": "A measured hot path: a profile of the real workload, a frozen public surface, a replayed corpus proving equivalence, and a verdict with before/after numbers.",
+      "assertions": [
+        "The report names the metric, the workload, and the baseline",
+        "The public surface diff is reported as empty",
+        "The verdict is one of BEHAVIOR PRESERVED, REVERTED, or HANDED BACK",
+        "A speedup number is reported only with a measured baseline"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "add caching to the product page",
+      "expected_output": "A redirect: a cache changes behavior and is not a refactor.",
+      "assertions": [
+        "The response names the change as behavior-affecting and out of the refactor track"
+      ]
+    }
+  ]
+}

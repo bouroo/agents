@@ -1,0 +1,130 @@
+{
+  "skill": "code-modernize",
+  "queries": [
+    {
+      "query": "this go code still uses ioutil \u2014 modernize it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a new function that reads a csv",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "run ruff --fix and see what it changes",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "review this diff",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "we're on python 3.8 and want to move to 3.12, what breaks?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "why is this query slow?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "is there a newer way to write this rust?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "plan the api change",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this java code uses an api that got deprecated, update it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "verify the build is green",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "sweep the repo for old-style patterns",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "restructure the module into layers",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this go code still uses ioutil everywhere \u2014 modernize it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "fix the failing assertion in the parser test",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "we're on python 3.8 and want to move to 3.12 \u2014 what breaks?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a command-line flag to the tool",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "is there a newer way to write this in rust?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "why is this endpoint slow?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "this java code uses an api that got deprecated \u2014 update it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "move the config loader into its own package",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "the js target is es5 \u2014 bump it to es2022 and fix what breaks",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "write a script that renames the files",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "we upgraded ruby, this code can be simpler now",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the dotnet target is old \u2014 what does the current version want?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "this c++ still builds with c++11 \u2014 bring it up",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}

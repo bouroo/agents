@@ -1,6 +1,11 @@
 ---
 name: plan
-description: Use when a task needs a plan before any change — scope is ambiguous, actions are irreversible or outward-facing, or the user asked for a plan. Interviews the user, writes the plan artifact, and holds the stop-for-approval gate.
+description: >-
+  Use when a task needs a plan before any change — scope is ambiguous, an action is irreversible
+  or outward-facing, or the user asked for a plan, a spec, a design, or "how should we approach
+  this". Interviews the user, writes the plan artifact with a check per step, and holds the
+  stop-for-approval gate. Use it even when the ambiguity only shows up after reading the repo.
+  Not for trivial one-file work.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -98,3 +103,4 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 - A plan that only restates the ask adds nothing; it must resolve what the ask left implicit.
 - A done-when item with no check cannot be verified and does not belong in the plan.
 - Asking questions the repo already answers wastes the scarcest input to the loop.
+- A plan written before the code exists cannot name the checks; say what each step's check will be, and let the implementation fill in the command.

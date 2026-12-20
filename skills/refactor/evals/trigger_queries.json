@@ -1,0 +1,135 @@
+{
+  "skill": "refactor",
+  "queries": [
+    {
+      "query": "this module has become a mess, clean it up without changing behavior",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a new endpoint that returns invoices",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the p99 on checkout is too slow \u2014 find the bottleneck",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "rewrite this in rust",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "speed up the hot path but keep the public API identical",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "why is my program slow? explain without changing anything",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this handler belongs in the domain layer, move it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "review the diff",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the payment code is tangled \u2014 restructure it and prove nothing changed",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "run go fix on this package",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "our query does N+1, fix the shape of the code",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a test for the parser",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this service has three responsibilities in one file \u2014 separate them",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add pagination to the list endpoint",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the same parsing logic is copy-pasted in four packages \u2014 consolidate it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a migration that renames a column",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "we think this endpoint is our slowest \u2014 find out where the time goes",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the deploy script is missing the tag step",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "make the hot loop faster without changing what callers see",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "explain what this algorithm does",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "this handler reaches into the database directly \u2014 it belongs in a layer that doesn't",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "update the README with the new setup steps",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "the tests are a mess and slow to run \u2014 tidy them up",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "add a retry to the http client",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "split this giant file so it's easier to work in",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the same bug keeps getting fixed in two places \u2014 find the shared root",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}

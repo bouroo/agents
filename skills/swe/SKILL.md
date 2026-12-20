@@ -1,6 +1,12 @@
 ---
 name: swe
-description: Use when writing, implementing, reviewing, or refactoring code in any language — craft best practices for clarity, naming, errors, trust boundaries, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors, accessibility, ui-sdk). Auto-executes on any code you write, change, review, or refactor — applies silently, never asks; the project's own conventions and linters win on conflict. Craft knowledge, not a workflow stage (plan/verify/review/refactor own those).
+description: >-
+  Use when writing, implementing, reviewing, or refactoring code in any language — craft best
+  practices for clarity, naming, errors, trust boundaries, security, resources, concurrency,
+  tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors,
+  accessibility, ui-sdk). Auto-executes on any code you write, change, review, or refactor —
+  applies silently, never asks; the project's own conventions and linters win on conflict. Craft
+  knowledge, not a workflow stage (plan/verify/review/refactor own those).
 metadata:
   invocation: auto
   auto_scope: full
@@ -115,3 +121,12 @@ Apply these only after a profile or benchmark names the hot path; on unpredictab
 - Run the project's gates after each change — formatter, linter, type-check, build, tests; a clean diff that fails the build is not done. Performance work only on a measured hot path, after correctness is proven.
 - A recurring correction becomes a deterministic check — API redesign, lint rule, type, or test — before it becomes a prose rule; prose is the weakest enforcement layer.
 - Report pattern → change with the command and output that prove it, and `OWED:` noted-but-unapplied opportunities. Record explicitly declined suggestions so they are not re-raised.
+
+## Gotchas
+
+- A zero value that quietly means "unset" hides the bug it causes; a validating constructor says so at the boundary.
+- A `finally` that swallows the error replaces the real failure with a generic one — log and re-raise, or let it propagate.
+- `defer`/`using` inside a loop releases at function exit, not at the end of the iteration.
+- Framework clients and routers built from shared defaults get mutated invisibly by any importing package; construct your own.
+- A `role="listbox"` div with no keyboard handling is broken, not merely unstyled.
+- A comment enforces nothing; guidance a check can carry belongs in a lint diagnostic that names the problem.

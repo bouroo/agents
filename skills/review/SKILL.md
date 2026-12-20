@@ -1,6 +1,11 @@
 ---
 name: review
-description: Use when a change is written and someone must decide whether it merges — a diff must be judged for correctness, safety, tests, security, and structure, reported by severity with one verdict. Read-only; trusts the author's evidence (re-running claims is the verify skill).
+description: >-
+  Use when a change is written and someone must decide whether it merges — "review this diff",
+  "review my PR", "is this ready to merge", "check this before I ship". Judges correctness,
+  safety, load, security, tests, performance, leanness, and structure, reported by severity with
+  one verdict. Read-only, and it trusts the author's evidence; re-running those claims is the
+  verify skill's job.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -92,3 +97,5 @@ Not checked: [what you could not read, run, or confirm]
 - Reviewing from the author's reasoning instead of the diff.
 - Findings without a location or a resolution.
 - Style findings blocking a merge.
+- A finding the diff does not show — verify it against the code before reporting it; a wrong finding costs more trust than a missed one.
+- Grading the author's evidence rather than the diff: re-running claimed checks is the verify skill's job, and a claim you cannot see is not a finding.

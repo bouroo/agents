@@ -1,0 +1,26 @@
+{
+  "skill_name": "skill-creation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "capture our weekly release checklist as a skill",
+      "expected_output": "A skill directory with frontmatter matching the contract, a body under budget, and the validator passing.",
+      "assertions": [
+        "SKILL.md has name, description, metadata.invocation and metadata.auto_scope",
+        "The name matches the directory name",
+        "python3 scripts/validate_skill.py reports every check passing",
+        "The description names what the skill does and when to use it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make this skill trigger on the right prompts",
+      "expected_output": "Trigger queries with should-trigger and should-not-trigger labels, split into train and validation.",
+      "assertions": [
+        "The query set contains both positive and negative cases",
+        "The queries are split into train and validation",
+        "The negative cases share keywords with the skill's scope"
+      ]
+    }
+  ]
+}

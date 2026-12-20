@@ -1,0 +1,24 @@
+{
+  "skill_name": "verify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the previous agent says the api migration is done \u2014 verify it",
+      "expected_output": "A verdict with the checks re-run and their outputs, plus any gap named.",
+      "assertions": [
+        "The verdict is one of VERIFIED, VERIFIED WITH CAVEATS, or REFUTED",
+        "Every reported stage names the command that ran",
+        "At least one check was re-run rather than trusted from the summary"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the agent claims the refactor cut 300 lines \u2014 is that real?",
+      "expected_output": "A refusal to state a saving without a baseline, with the honest gap named.",
+      "assertions": [
+        "The report does not repeat the unmeasured saving as a result",
+        "The report names what was measured and what was not"
+      ]
+    }
+  ]
+}

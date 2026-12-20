@@ -1,0 +1,145 @@
+{
+  "skill": "swe",
+  "queries": [
+    {
+      "query": "write this handler so it handles the error case properly",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "run go fix on this package",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "add a function that parses the config file",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "plan the migration to the new schema",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "fix this bug and keep it idiomatic",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "review this diff",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "I'm building an api client \u2014 name and shape it well",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "is the work done? run the checks",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this code is a bit sloppy, tighten it up",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "what should we do about this design?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "write the button component for the settings page",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "capture this workflow as a skill",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "write the request handler, including what happens when the upstream times out",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "what's the weather like today?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this function opens a file \u2014 make sure the handle is released",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "translate this paragraph into french",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "add a method to the client, and follow the pattern the other methods use",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "show me the git log for the last ten commits",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "this code leaks a goroutine per request \u2014 fix it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "what version of python is this project on?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "write the component for the settings panel, and make it keyboard accessible",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "delete the old css rules in the stylesheet",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "name these variables so a reader knows what they hold",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "tell me a joke about databases",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "build a small parser for this config format, and handle the malformed case",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the tests are flaky because they share state \u2014 fix it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "this module talks to the database without parameterizing its queries",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "implement the retry policy the rest of the codebase uses",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}

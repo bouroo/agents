@@ -1,0 +1,125 @@
+{
+  "skill": "plan",
+  "queries": [
+    {
+      "query": "my manager wants this shipped tomorrow but nobody knows which tables it touches \u2014 what's the plan?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "fix the off-by-one in the pagination helper",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "can you write me a spec for the new onboarding flow before we build it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a go function that parses an ini file",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this migration drops a column; give me an approach before we run it on prod",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "the review skill flagged this \u2014 what do you think?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "design the api for the payments service, we'll implement it later",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "bump the postgres client to version 4",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "I want to think through the rollout order for the canary release, can we plan it?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "what does this regex do",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "before we touch the auth service, lay out the steps and the checks",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a --dry-run flag to the deploy script",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "we need to swap the auth provider before the quarter ends \u2014 work out the steps",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a --dry-run flag to the migration script",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this rollout touches three services and a data migration \u2014 plan it first",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the parser in csv_reader.py drops the last row",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "I'm going to rewrite the payment module; give me the shape of the work before I start",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "write a go function that reads a yaml file",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "here's the RFC, tell me what we still need to decide",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "summarize what this repo does",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "how would you sequence these two deploys so neither one breaks the other?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "bump the ruff version to 0.8",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "the schema change touches six tables \u2014 lay out the order and the checks",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "make the button hover state darker",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ]
+}

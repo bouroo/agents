@@ -1,6 +1,13 @@
 ---
 name: refactor
-description: Use to restructure correct-but-unclear, unsafe, or slow code without changing observable behavior — when behavior must stay frozen while the shape changes, when a measured hot path needs work after correctness is proven, or when code sits in the wrong layer. Also covers finding the bottleneck behind a slow path (telemetry to profile to trace to benchmark to load test) and "speed up a slow part without breaking public interfaces" — profile the real workload, freeze the public surface, prove it by replaying recorded calls, swap it reversibly. Not for new features or behavior-changing fixes.
+description: >-
+  Use to restructure correct-but-unclear, unsafe, or slow code without changing observable
+  behavior — "refactor this", "clean this up", "this is too slow", "speed this up without
+  breaking the API", "this belongs in another layer", "find the bottleneck". Three tracks:
+  shape, a measured hot path, and the layer the code belongs in. Behavior stays frozen, the
+  public surface stays frozen, and performance work waits for a measurement. Use it even when
+  the mess or the slow path only shows up after reading the code. Not for new features or
+  behavior-changing fixes.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -103,3 +110,5 @@ Undo: [one line]
 - diff mixes move and behavior edit cannot be reviewed as refactor — split it.
 - Renaming during structure change turns every reviewer hunk into lookup — rename separately.
 - Noise grows with machine load, so an A/A run must precede an A/B run or delta means nothing.
+- A refactor that leaves the old path in place reads as the pattern to copy — deleting it is part of the work.
+- A measured speedup on a path nobody calls proves nothing; the profile must name the workload the user runs.

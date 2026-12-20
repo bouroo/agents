@@ -1,0 +1,135 @@
+{
+  "skill": "review",
+  "queries": [
+    {
+      "query": "review my branch before I open the PR",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "make the changes the review asked for",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "is this diff ready to merge?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "verify the tests pass",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "have another look at this change, I'm not sure about the error handling",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a parse function for csv rows",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "what would you flag in this patch",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "plan the api migration",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "give me your verdict on the changes in the working tree",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "refactor this module to be cleaner",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "check this before I ship it to production",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "modernize this python code to 3.12 idioms",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "another pair of eyes on this before I open the PR please",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "apply the changes you suggested",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "any red flags in the changes I just made?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "run the linter on the project",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "does this look right to you? I'm not confident about the locking",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "write a function that validates an email address",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "give me your honest opinion on this patch",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "what's the difference between a stack and a queue",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "scan the diff for anything I'd regret shipping",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "explain what this module is responsible for",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "is there anything missing here before I push?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "document the API endpoints in the README",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "would you approve this?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "I've been staring at this all day \u2014 find what I missed",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}

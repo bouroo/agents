@@ -1,0 +1,135 @@
+{
+  "skill": "skill-creation",
+  "queries": [
+    {
+      "query": "we keep doing this same release dance \u2014 capture it as a skill",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "add a new field to the invoice api",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this skill keeps missing the rollback step, fix it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "refactor the parser to be faster",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "write a skill for our incident response process",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "review this diff for security issues",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "the skill never triggers when it should \u2014 fix the description",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "run the tests",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "turn the deploy runbook into something the agent can load on demand",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "plan the migration to the new schema",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "our skill descriptions overlap and both fire on every prompt",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a script that renames files",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "we do this same release checklist every friday \u2014 make the agent do it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "rename the settings module to config",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "write me a skill for reviewing database migrations",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "query": "write a python script that rotates log files",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "query": "this skill fires on everything, even unrelated prompts \u2014 tighten it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the invoice endpoint returns the wrong total",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "the description of the deploy skill is too vague \u2014 sharpen it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "compare these two sorting implementations",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "how do I know if my skill is any good?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "delete the unused feature flag",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "add an eval to the plan skill so we can tell when it regresses",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "add a retry with exponential backoff",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "query": "our agents keep reinventing this validation script \u2014 bundle it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "query": "the skill body is enormous \u2014 split it so it loads faster",
+      "should_trigger": true,
+      "split": "validation"
+    }
+  ]
+}
