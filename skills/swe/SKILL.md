@@ -6,7 +6,7 @@ description: >-
   tests, idiom currency, and unslopping AI-generated code, text, and UI (headless behaviors,
   accessibility, ui-sdk). Auto-executes on any code you write, change, review, or refactor —
   applies silently, never asks; the project's own conventions and linters win on conflict. Craft
-  knowledge, not a workflow stage (plan/verify/review/refactor own those).
+  knowledge, not a workflow stage (plan-first/verification/review/refactor own those).
 metadata:
   invocation: auto
   auto_scope: full

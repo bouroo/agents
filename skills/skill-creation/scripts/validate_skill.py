@@ -130,7 +130,7 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 def _owning_skill(body: str, ref: str, own_name: str) -> str | None:
     """Name the sibling skill a path belongs to, when the body says so.
 
-    A reference like "the `plan` skill's `scripts/x.py`" points into another
+    A reference like "the `plan-first` skill's `scripts/x.py`" points into another
     skill's directory, so it is resolved there rather than locally.
     """
     pattern = re.compile(

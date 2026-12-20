@@ -1,5 +1,5 @@
 ---
-name: plan
+name: plan-first
 description: >-
   Use when a task needs a plan before any change — scope is ambiguous, an action is irreversible
   or outward-facing, or the user asked for a plan, a spec, a design, or "how should we approach

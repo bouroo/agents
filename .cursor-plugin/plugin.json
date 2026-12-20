@@ -1,7 +1,7 @@
 {
   "name": "coder-agents",
   "version": "9.6.0-beta.6",
-  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan, verify, review, refactor, skill-creation, swe, code-modernize).",
+  "description": "A lean shared setup for autonomous coding agents, agnostic of programming languages, agent frameworks, and host tools: one entry point (AGENTS.md) carrying the working loop, four decision-point gates, and seven on-demand skills (plan-first, verification, review, refactor, skill-creation, swe, code-modernize).",
   "author": {
     "name": "bouroo"
   },
@@ -10,8 +10,8 @@
   "repository": "https://github.com/bouroo/agents",
   "license": "Apache-2.0",
   "skills": [
-    "skills/plan",
-    "skills/verify",
+    "skills/plan-first",
+    "skills/verification",
     "skills/review",
     "skills/refactor",
     "skills/skill-creation",

@@ -5,7 +5,7 @@ description: >-
   "review my PR", "is this ready to merge", "check this before I ship". Judges correctness,
   safety, load, security, tests, performance, leanness, and structure, reported by severity with
   one verdict. Read-only, and it trusts the author's evidence; re-running those claims is the
-  verify skill's job.
+  verification skill's job.
 metadata:
   invocation: dual
   auto_scope: lite
@@ -13,7 +13,7 @@ metadata:
 
 # Review a Change
 
-Review the current changes by severity and end at one verdict. This pass is read-only and trusts the author's evidence; adversarial re-running is the verify skill's job.
+Review the current changes by severity and end at one verdict. This pass is read-only and trusts the author's evidence; adversarial re-running is the verification skill's job.
 
 ## Invocation — lite on trigger, full on request
 
@@ -98,4 +98,4 @@ Not checked: [what you could not read, run, or confirm]
 - Findings without a location or a resolution.
 - Style findings blocking a merge.
 - A finding the diff does not show — verify it against the code before reporting it; a wrong finding costs more trust than a missed one.
-- Grading the author's evidence rather than the diff: re-running claimed checks is the verify skill's job, and a claim you cannot see is not a finding.
+- Grading the author's evidence rather than the diff: re-running claimed checks is the verification skill's job, and a claim you cannot see is not a finding.

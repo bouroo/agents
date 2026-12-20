@@ -1,5 +1,5 @@
 {
-  "skill": "verify",
+  "skill": "verification",
   "queries": [
     {
       "query": "are you done? show me the checks you ran",

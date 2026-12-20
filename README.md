@@ -19,7 +19,7 @@ flowchart TD
     ASK --> CLS{"§1 Intake — classify"}
     CLS -->|question| ANS["Diagnose & answer; change nothing"]
     CLS -->|trivial| TRV["Do it + one obvious check"]
-    CLS -->|"ambiguous / irreversible / plan asked"| PLN["plan: interview → plan artifact → stop for approval"]
+    CLS -->|"ambiguous / irreversible / plan asked"| PLN["plan-first: interview → plan artifact → stop for approval"]
     CLS -->|task| DEF["Define done as a named check"]
     PLN -->|approved| DEF
     DEF --> EVD["Gather evidence from primary sources"]
@@ -28,7 +28,7 @@ flowchart TD
     INT --> EDT["Smallest correct change (swe craft applies)"]
     EDT --> AUT{"Outward / irreversible effect?"}
     AUT -->|yes| ATH["AUTH: quote the user's authorization — else stop and ask"]
-    AUT -->|no| VER["verify: run checks, read outputs (§3)"]
+    AUT -->|no| VER["verification: run checks, read outputs (§3)"]
     ATH --> VER
     VER -->|"fail — bounded, ≤ 3 cycles"| EDT
     VER -->|pass| REV["review: diff vs spec, one verdict"]
@@ -65,10 +65,10 @@ flowchart LR
 AGENTS.md                  # the entry point (doctrine)
 CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
-  plan/  verify/  review/  refactor/  skill-creation/  swe/  code-modernize/
+  plan-first/  verification/  review/  refactor/  skill-creation/  swe/  code-modernize/
   refactor/references/     # deep procedure loaded on demand (performance, structure)
   swe/references/          # performance catalog, shortcut ledger
-  verify/references/       # measured-impact rules
+  verification/references/ # measured-impact rules
   skill-creation/references/  # description, evaluation, and script procedures
   skill-creation/scripts/   # validator, trigger eval, eval aggregator (+ self-check)
   */evals/                 # trigger queries and output evals per skill
@@ -83,9 +83,9 @@ gemini-extension.json      # Gemini CLI extension manifest
 
 | Skill | Trigger |
 | --- | --- |
-| `plan` | Scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. Interviews the user, writes the plan artifact, stops for approval. |
-| `verify` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. |
-| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; trusts the author's evidence (re-running claims is `verify`). |
+| `plan-first` | Scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. Interviews the user, writes the plan artifact, stops for approval. |
+| `verification` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. |
+| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; trusts the author's evidence (re-running claims is `verification`). |
 | `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Also covers finding the bottleneck behind a slow path (telemetry → profile → trace → benchmark → load test), speeding up a measured hot path without breaking public interfaces (profile, freeze the surface, replay recorded calls, swap reversibly), and moving code to the layer it belongs in (dependency direction, layout variants, executable gate). Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. Carries the performance technique catalog (allocations, layout, concurrency, I/O) applied to a measured hot path. |

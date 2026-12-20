@@ -71,15 +71,15 @@ def test_frontmatter_errors_are_reported() -> None:
 def test_cross_skill_reference_resolves() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        owner = root / "plan"
+        owner = root / "plan-first"
         owner.mkdir()
         (owner / "scripts").mkdir()
         (owner / "scripts" / "run.py").write_text("print('x')\n", encoding="utf-8")
-        other = root / "verify"
+        other = root / "verification"
         other.mkdir()
         (other / "SKILL.md").write_text(
-            GOOD_SKILL.replace("name: demo-skill", "name: verify")
-            + "\nThe `plan` skill's `scripts/run.py` does the work.\n",
+            GOOD_SKILL.replace("name: demo-skill", "name: verification")
+            + "\nThe `plan-first` skill's `scripts/run.py` does the work.\n",
             encoding="utf-8",
         )
         results = dict((name, ok) for name, ok, _ in check_skill(other))

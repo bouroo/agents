@@ -112,7 +112,7 @@
       "split": "validation"
     },
     {
-      "query": "add an eval to the plan skill so we can tell when it regresses",
+      "query": "add an eval to the plan-first skill so we can tell when it regresses",
       "should_trigger": true,
       "split": "validation"
     },

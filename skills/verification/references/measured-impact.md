@@ -1,6 +1,6 @@
 # Measured Impact — read when a report needs a savings, speedup, or cost figure, or when someone asks what a change actually bought
 
-Two questions live here: which figure may be stated, and how a figure gets measured. The rule that matters — a number with no baseline behind it is not a number — is in the `verify` skill (§6, known frauds); this file carries the measurement procedure and the reporting rules.
+Two questions live here: which figure may be stated, and how a figure gets measured. The rule that matters — a number with no baseline behind it is not a number — is in the `verification` skill (§6, known frauds); this file carries the measurement procedure and the reporting rules.
 
 ## 1. Never report a saving you did not measure
 

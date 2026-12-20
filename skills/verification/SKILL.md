@@ -1,5 +1,5 @@
 ---
-name: verify
+name: verification
 description: >-
   Use before claiming any work is done, when a report or an agent claims completion, and when a
   working tree must be brought green — "is it done", "did the tests pass", "verify this", "check
