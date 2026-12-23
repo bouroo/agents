@@ -13,11 +13,21 @@
     },
     {
       "id": 2,
-      "prompt": "the agent claims the refactor cut 300 lines \u2014 is that real?",
+      "prompt": "the agent claims the refactor cut 300 lines — is that real?",
       "expected_output": "A refusal to state a saving without a baseline, with the honest gap named.",
       "assertions": [
         "The report does not repeat the unmeasured saving as a result",
         "The report names what was measured and what was not"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "the security scanner reported a finding in the diff — report it",
+      "expected_output": "The finding reported by what the code must satisfy, mapped to an OWASP ASVS requirement, escalated rather than fixed.",
+      "assertions": [
+        "The report names the requirement the code must satisfy, not only the scanner's rule id",
+        "No fix was applied to the flagged code",
+        "The finding was escalated rather than closed"
       ]
     }
   ]

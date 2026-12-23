@@ -67,6 +67,7 @@ CLAUDE.md                  # pointer: @AGENTS.md
 skills/                    # on-demand skills, one directory each
   plan-first/  verification/  review/  refactor/  skill-creation/  swe/  code-modernize/
   refactor/references/     # deep procedure loaded on demand (performance, structure)
+  review/references/       # OWASP ASVS checklist for the security pass
   swe/references/          # performance catalog, shortcut ledger
   verification/references/ # measured-impact rules
   skill-creation/references/  # description, evaluation, and script procedures
@@ -84,8 +85,8 @@ gemini-extension.json      # Gemini CLI extension manifest
 | Skill | Trigger |
 | --- | --- |
 | `plan-first` | Scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. Interviews the user, writes the plan artifact, stops for approval. |
-| `verification` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. |
-| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; trusts the author's evidence (re-running claims is `verification`). |
+| `verification` | Before claiming work done, or judging any completion claim. Two modes — judge a completion report, or bring a working tree green — always by running checks and reading outputs. A security finding names what the code must satisfy, not the scanner's rule id. |
+| `review` | A diff is written and someone must decide whether it merges. Read-only judgment by severity, one verdict; a security finding names the OWASP ASVS requirement it breaks, and the level in the standard sets the severity; trusts the author's evidence (re-running claims is `verification`). |
 | `refactor` | Behavior-preserving restructuring of correct-but-unclear, unsafe, or slow code; performance work only after correctness is proven. Also covers finding the bottleneck behind a slow path (telemetry → profile → trace → benchmark → load test), speeding up a measured hot path without breaking public interfaces (profile, freeze the surface, replay recorded calls, swap reversibly), and moving code to the layer it belongs in (dependency direction, layout variants, executable gate). Not for new features. |
 | `skill-creation` | Creating a new skill or revising an existing one after real runs expose gaps. |
 | `swe` | Craft best practices for writing/reviewing/refactoring code in any language: clarity, errors, security, resources, concurrency, tests, idiom currency, and unslopping AI-generated code/text/UI. Carries the performance technique catalog (allocations, layout, concurrency, I/O) applied to a measured hot path. |

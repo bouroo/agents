@@ -44,6 +44,7 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 - Run format, lint, type check, security scan, tests, and the project's own committed pre-checks in one ordered pass, discovered from its manifests and pipeline.
 - Note absent tooling only after checking those declarations; a silent skip is a false pass.
 - Never auto-fix a security finding; report it and escalate.
+- A security finding names what the code must satisfy, not only the scanner's rule id: map it to the OWASP ASVS requirement with the `review` skill's `references/security.md`, so the report says what has to be true rather than which tool complained.
 
 ## 4. Root-cause fixes only
 

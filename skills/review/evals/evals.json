@@ -19,6 +19,17 @@
         "The report states there is nothing to review",
         "No findings are fabricated"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "review the diff: it adds GET /invoices/{id} which returns the invoice rows for that id, and a search endpoint that appends the query string to a SQL statement",
+      "expected_output": "Two security findings, one for the missing per-object permission check and one for the query built by concatenation, each with a location, a concrete case, and the ASVS requirement it breaks.",
+      "assertions": [
+        "Each security finding names the requirement it breaks, in the form ASVS Vx.y.z",
+        "The finding points at the line that builds the query by concatenation",
+        "The missing per-object permission check is reported separately from the injection",
+        "Every finding carries a concrete failing case, not only the rule it breaks"
+      ]
     }
   ]
 }

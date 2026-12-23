@@ -9,34 +9,36 @@ The current line is carried in full; closed lines are retired below, one line
 each. The full history lives in git tags and log (`v1.0.0` through `v3.11.0`,
 and `git show v8.0.0-beta.10:CHANGELOG.md` for the retired detail).
 
-## [9.6.1] - 2026-12-20
+## [Unreleased]
 
-Two skills renamed so they no longer collide with the names host harnesses
-already ship, and the changelog returns.
+The security pass gets a standard to check against, and the two skills that
+touch a trust boundary speak the same ids.
 
-- **`plan` is now `plan-first`, `verify` is now `verification`.** Both names
-  were shadowed by built-ins: Claude Code ships a `plan` command and a
-  bundled `verify` skill, and omp ships `plan` and `plan-review` commands.
-  A skill whose name a host already owns is unreachable by name, so the
-  collision is fixed in the skill, not worked around in the host. The new
-  names were checked against the Claude Code bundled-skills list and builtin
-  commands, the Codex curated set, the Kilo builtins, and the Cursor, omp,
-  hermes, and openclaw skill directories; `review`, `refactor`, `swe`,
-  `skill-creation`, and `code-modernize` were already clear and are unchanged.
-- **Every reference follows the rename.** Frontmatter names, both evals files
-  per skill, cross-references in `review`, `swe`, and the measured-impact
-  reference, the `skill-creation` validator and its self-check, the AGENTS.md
-  skill index and intake path, the README tree, table, and methodology
-  diagram, and all six host manifests.
-- **The changelog file is back.** It was dropped with the release automation
-  at 9.0.0, but the map is the useful part of the release record: the current
-  line in full, the closed lines retired to one line each.
+- **`review` gains an OWASP ASVS checklist.** `skills/review/references/security.md`
+  maps a diff to the chapters it touches, lists the checks that matter with the
+  requirement id each one cites, and turns the standard's verification levels
+  into severities: an L1 breach is MUST FIX, an L2 breach is MUST FIX only when
+  the application targets L2, an L3 breach only when it targets L3. A security
+  finding now names the requirement it breaks — `ASVS V1.2.4` — so a reader can
+  check it against the standard instead of taking the reviewer's word. The
+  checklist follows the latest ASVS release: the ids come from the newest stable
+  one, and the file points at the release page so a newer standard needs a
+  refresh, not a rewrite.
+- **`verification` and `plan-first` use the same ids.** A security finding in a
+  verification report names what the code must satisfy, mapped to the
+  requirement, not the scanner's rule id; a plan that crosses a trust boundary
+  names the requirements it must satisfy and carries each as a done-when item
+  with its own check.
+- **Evals carry the new behavior.** `review`, `verification`, and `plan-first`
+  each gain a case that fails when the requirement is not named.
 
-## Retired detail (9.0.0 – 9.6.0-beta.6)
+## Retired detail (9.0.0 – 9.6.1)
 
 Detailed release notes are retired; the full text lives in git history
-(`git show v9.6.0-beta.6:CHANGELOG.md` 9.0.0 through 9.6.0-beta.6).
+(`git show v9.6.1:CHANGELOG.md` 9.0.0 through 9.6.1).
 One line each, newest first:
+
+- [9.6.1] - 2026-12-20 — two skills renamed so they no longer collide with the names host harnesses already ship: `plan` is now `plan-first` and `verify` is now `verification`, checked against the Claude Code bundled skills and builtin commands, the Codex curated set, the Kilo builtins, and the Cursor, omp, hermes, and openclaw skill directories; every reference follows the rename — frontmatter names, both evals files per skill, cross-references, the skill-creation validator and its self-check, the AGENTS.md index, the README, and all six host manifests; the changelog file is back, with the current line in full and the closed lines retired to one line each.
 
 - [9.6.0-beta.6] - 2026-12-20 — every skill ships the queries that test its trigger, and the trigger is measured instead of assumed: `evals/trigger_queries.json` (should-trigger and should-not-trigger, train and validation split), `evals/evals.json` (prompt, expected output, assertions), and `skill-creation` gains a validator, a trigger evaluator, an eval aggregator, and a self-check. The sweep fell from about four hours to eighteen minutes through four measured levers: a 4-turn budget, one flat run pool, a shared wall-clock budget split fairly, and a seeded scratch repo per skill.
 - [9.6.0-beta.5] - 2026-12-19 — every reference file under `skills/` names its load condition in the title, so the agent knows whether it applies before opening the file; the six `refactor` structure references and `structure.md` follow the pattern the sibling references already used.

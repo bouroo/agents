@@ -42,7 +42,7 @@ Order by what hurts first: correct, safe, holds under load, tested, fast, lean. 
 - Correctness and spec parity: off-by-one, null and edge handling, races, leaks — and behavior matching the request, not merely passing checks. At every limit, try the values just below and just above it, and check the result against the rule the code itself follows.
 - Safety and error handling: none swallowed, no branching on error strings, writes in the right order, no data lost on a failed step.
 - Load: fine for one user, wrong for many — check-then-write races, per-process state that must be shared, memory or lists that only grow, a query per item, O(n²) on big input.
-- Security: input validation, authorization, and no logged or committed secrets.
+- Security: input validation, authorization, and no logged or committed secrets. Read `references/security.md` when the diff crosses a trust boundary — it maps the diff to the chapters of the latest OWASP ASVS release, the requirement id a finding cites, and the level that sets its severity.
 - Tests: happy, error, and boundary paths, asserting behavior rather than implementation details; risky new logic with no test that fails when it breaks.
 - Performance: flag only with measurement or a clear algorithmic concern. A diff that adds a lock, a copy, a query per row, or a wider critical section without a measurement is a finding on its own.
 - Lean: code that should not exist or should be smaller — dead code, unused options, speculative features; a helper the repo already has; a stdlib or platform feature a dependency duplicates; an abstraction with one implementation; near-copies that must change together; one function doing several unrelated jobs. Split by job, never by line count. Flag only where you can name what the smaller code buys.
@@ -61,6 +61,7 @@ Order by what hurts first: correct, safe, holds under load, tested, fast, lean. 
 - MUST FIX (correctness bugs, security holes, data loss, broken builds) blocks merge.
 - SHOULD FIX (missing tests, material maintainability gaps) earns its place by naming the concrete harm.
 - NIT (style, optional) and SUGGESTION (an optional alternative) never block.
+- A security finding names the requirement it breaks — `ASVS V1.2.4` — so a reader can check it against the standard. The level in the standard sets the severity: an L1 breach is MUST FIX, an L2 breach is MUST FIX when the application targets L2 or above and SHOULD FIX otherwise, an L3 breach is SHOULD FIX unless the application targets L3. When the repo states no level, say so in the report and judge the L1 requirement.
 - Every finding carries a location, a concrete case — this input or situation leads to this wrong result — and the smallest resolution. No case, no finding.
 - No style taste, no "consider", no vague worries.
 - A deliberate deferral marked `shortcut: <ceiling>, <when to upgrade>` is a decision, not a finding — unless the expected load already crosses the ceiling.

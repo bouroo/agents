@@ -20,6 +20,15 @@
         "One recommendation is stated",
         "The recommendation names the constraint that decides it"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "plan adding a public webhook endpoint that posts to a URL the customer supplies",
+      "expected_output": "A plan artifact that names the OWASP ASVS requirements the endpoint must satisfy and carries each as a done-when item.",
+      "assertions": [
+        "The plan names the OWASP ASVS requirement ids the endpoint must satisfy",
+        "Each of those requirements appears as a done-when item with a check"
+      ]
     }
   ]
 }
