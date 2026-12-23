@@ -9,7 +9,7 @@ The current line is carried in full; closed lines are retired below, one line
 each. The full history lives in git tags and log (`v1.0.0` through `v3.11.0`,
 and `git show v8.0.0-beta.10:CHANGELOG.md` for the retired detail).
 
-## [Unreleased]
+## [9.7.0-beta.1] - 2026-12-23
 
 The security pass gets a standard to check against, and the two skills that
 touch a trust boundary speak the same ids.
